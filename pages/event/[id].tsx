@@ -43,10 +43,10 @@ export async function getStaticProps({ params }: any) {
 
   const getEventPrefetcher = getGetEventPrefetcher({ id });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getEventPrefetcher.key,
-      getEventPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getEventPrefetcher.key,
+      queryFn: getEventPrefetcher.fetcher,
+    }),
   );
 
   const getRestaurantsPrefetcher = getGetRestaurantsPrefetcher({
@@ -55,10 +55,10 @@ export async function getStaticProps({ params }: any) {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getRestaurantsPrefetcher.key,
-      getRestaurantsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getRestaurantsPrefetcher.key,
+      queryFn: getRestaurantsPrefetcher.fetcher,
+    }),
   );
 
   const getShopsPrefetcher = getGetShopsPrefetcher({
@@ -67,10 +67,10 @@ export async function getStaticProps({ params }: any) {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getShopsPrefetcher.key,
-      getShopsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getShopsPrefetcher.key,
+      queryFn: getShopsPrefetcher.fetcher,
+    }),
   );
 
   await Promise.all(prefetches);

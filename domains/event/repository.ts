@@ -1,4 +1,4 @@
-import type { QueryKey, UseQueryOptions } from "@tanstack/react-query";
+import type { UseQueryOptions } from "@tanstack/react-query";
 import { Event } from "domains/event";
 import {
   type Category,
@@ -6,7 +6,6 @@ import {
   type GetPostQuery,
   type GetPostsQuery,
   type GetTaggedPostsQuery,
-  graphQLClient,
   type InputMaybe,
   Order_By,
   type Post,
@@ -24,12 +23,12 @@ import {
 
 type GetEventVariables = {
   id: number;
-  options?: UseQueryOptions<GetPostQuery, unknown, GetPostQuery, QueryKey>;
+  options?: Omit<UseQueryOptions<GetPostQuery, unknown, GetPostQuery>, "queryKey">;
 };
 
 export function getGetEventPrefetcher({ id }: GetEventVariables) {
   const key = useGetPostQuery.getKey({ id });
-  const fetcher = useGetPostQuery.fetcher(graphQLClient, { id });
+  const fetcher = useGetPostQuery.fetcher({ id });
 
   return {
     key,
@@ -38,7 +37,7 @@ export function getGetEventPrefetcher({ id }: GetEventVariables) {
 }
 
 export function useGetEvent({ id, options }: GetEventVariables) {
-  const getEvent = useGetPostQuery(graphQLClient, { id });
+  const getEvent = useGetPostQuery({ id });
   const event = getEvent.data?.post_by_pk
     ? Event.fromPost(getEvent.data.post_by_pk as Post)
     : null;
@@ -54,7 +53,7 @@ type GetEventsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery, QueryKey>;
+  options?: Omit<UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>, "queryKey">;
 };
 
 export function getGetEventsPrefetcher({
@@ -69,7 +68,7 @@ export function getGetEventsPrefetcher({
     order_by: orderBy || { created_at: Order_By.Desc },
   });
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetPostsQuery.fetcher({
     post_type_slug: ["event"],
     limit: limit || 9,
     offset: offset || 0,
@@ -88,9 +87,7 @@ export function useGetEvents({
   orderBy,
   options,
 }: GetEventsVariables) {
-  const getEvents = useGetPostsQuery(
-    graphQLClient,
-    {
+  const getEvents = useGetPostsQuery({
       post_type_slug: ["event"],
       limit: limit || 9,
       offset: offset || 0,
@@ -121,12 +118,7 @@ type GetTaggedEventsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Tag_Order_By[] | Post_Tag_Order_By>;
-  options?: UseQueryOptions<
-    GetTaggedPostsQuery,
-    unknown,
-    GetTaggedPostsQuery,
-    QueryKey
-  >;
+  options?: Omit<UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>, "queryKey">;
 };
 
 export function getGetTaggedEventsPrefetcher({
@@ -143,7 +135,7 @@ export function getGetTaggedEventsPrefetcher({
     order_by: orderBy || { post: { created_at: Order_By.Desc } },
   });
 
-  const fetcher = useGetTaggedPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetTaggedPostsQuery.fetcher({
     tag_id: tagId,
     post_type_slug: ["event"],
     limit: limit || 9,
@@ -164,9 +156,7 @@ export function useGetTaggedEvents({
   orderBy,
   options,
 }: GetTaggedEventsVariables) {
-  const getTaggedEvents = useGetTaggedPostsQuery(
-    graphQLClient,
-    {
+  const getTaggedEvents = useGetTaggedPostsQuery({
       tag_id: tagId,
       post_type_slug: ["event"],
       limit: limit || 9,
@@ -201,12 +191,7 @@ type GetCategorizedEventsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: UseQueryOptions<
-    GetCategorizedPostsQuery,
-    unknown,
-    GetCategorizedPostsQuery,
-    QueryKey
-  >;
+  options?: Omit<UseQueryOptions<GetCategorizedPostsQuery, unknown, GetCategorizedPostsQuery>, "queryKey">;
 };
 
 export function getGetCategorizedEventsPrefetcher({
@@ -223,7 +208,7 @@ export function getGetCategorizedEventsPrefetcher({
     order_by: orderBy || { created_at: Order_By.Desc },
   });
 
-  const fetcher = useGetCategorizedPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetCategorizedPostsQuery.fetcher({
     category_id: categoryId,
     post_type_slug: ["event"],
     limit: limit || 9,
@@ -244,9 +229,7 @@ export function useGetCategorizedEvents({
   orderBy,
   options,
 }: GetCategorizedEventsVariables) {
-  const getCategorizedEvents = useGetCategorizedPostsQuery(
-    graphQLClient,
-    {
+  const getCategorizedEvents = useGetCategorizedPostsQuery({
       category_id: categoryId,
       post_type_slug: ["event"],
       limit: limit || 9,
@@ -282,7 +265,7 @@ export function getGetCategoriesPrefetcher() {
     post_type_slug: ["event"],
   });
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetPostsQuery.fetcher({
     post_type_slug: ["event"],
   });
 
@@ -293,7 +276,7 @@ export function getGetCategoriesPrefetcher() {
 }
 
 export function useGetCategories() {
-  const getCategories = useGetCategoriesQuery(graphQLClient, {
+  const getCategories = useGetCategoriesQuery({
     post_type_slug: ["event"],
   });
 
@@ -306,7 +289,7 @@ export function useGetCategories() {
 export function getGetTagsPrefetcher() {
   const key = useGetTagsQuery.getKey();
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient);
+  const fetcher = useGetPostsQuery.fetcher();
 
   return {
     key,
@@ -315,7 +298,7 @@ export function getGetTagsPrefetcher() {
 }
 
 export function useGetTags() {
-  const getTags = useGetTagsQuery(graphQLClient);
+  const getTags = useGetTagsQuery();
 
   return {
     isFetching: getTags.isFetching,

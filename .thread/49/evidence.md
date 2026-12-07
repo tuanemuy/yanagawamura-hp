@@ -58,3 +58,12 @@
   - `/no-such-page`: Next.js 15 の既定の 404 ページのフォントと行の高さ（文言は同じ）
   - トップのスライダーとニュースの流れる帯の位置、Wrap の左右の margin（記録した瞬間による。段階 3 でも両方向に出た）
 - コンソール: 47 経路とも基準と同じ
+
+### 8. @tanstack/react-query 5・@graphql-codegen 8
+
+- react-query 5: `Hydrate` を `HydrationBoundary` に、95 か所の `prefetchQuery(key, fn)` をオブジェクトの引数に変えた。repository の `options` の型は `Omit<UseQueryOptions<…>, "queryKey">`（呼び出し側が渡すのは `enabled` だけ）
+- コード生成: 設計は adr.md の ADR-003。`GRAPHQL_ENDPOINT` をモックに向けた `npm run generate` の出力（`generated/index.ts`・`generated/schema.ts`）は、コミットした `graphql.schema.json` を読ませた出力と同じ。モックの introspection で上書きされた `graphql.schema.json` は戻した
+- `tsc --noEmit`: 成功。`npm run lint`: error 24 件（変更前と同じ）。`next build`: 成功
+- HTTP の確認: 段階 7 との差はチャンク名が変わったことによる HTML の md5 だけ
+- SSG のデータ: 47 経路の `__NEXT_DATA__` の `dehydratedState` を基準と比べ、キー・状態・データとも同じ（`/no-such-page` はどちらも 404）
+- 画面（1280px・47 経路）: 算出スタイルの差は段階 7 と同じもの。スクリーンショットの差は `/news`（物販店の帯）・`/restaurant/25`・トップのスライダーで、取り直した `/news`・`/restaurant/25` は基準と一致した（記録した瞬間による）。クライアントで取得する 2 ページ目（`?page=2` の 13 経路）も基準と同じ。コンソールも基準と同じ

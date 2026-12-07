@@ -37,3 +37,23 @@ ress 5.0.2 を固定の版で依存にし、`pages/_app.tsx` のグローバル 
 
 - ress は 6.0.0 が出ているが、規則が変わるので 5.0.2 に留める（`npm outdated` に残る）
 - JS を読み込む前の表示にもリセットが当たる
+
+## ADR-003: 生成コードの取得を fetch にし、スキーマの型を別ファイルに出す
+
+### Context
+
+@graphql-codegen/typescript-react-query 8 の `fetcher: "graphql-request"` は `graphql-request/dist/types.dom` を import するコードを出す。このファイルは graphql-request 6 以降に無いので、graphql-request を 4 系に留めないとビルドが通らない。
+
+@graphql-codegen/typescript-operations 7 は、操作が使う入力型と enum を自分で出す。これまでと同じく typescript と同じファイルに出すと、`Order_By` などが二重に定義されて型検査が落ちる。
+
+### Decision
+
+- `fetcher` を `{ endpoint: "process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT", fetchParams: { headers: { "Content-Type": "application/json" } } }` にする。生成コードは `fetch` で POST し、`errors` があれば最初の message で例外を投げる。graphql-request 4 も同じ形（`Content-Type: application/json` の POST、`errors` で例外）で送っていた。graphql-request と、それが使っていた `lib/graphql/index.ts` の `graphQLClient` を消す
+- typescript の出力を `lib/graphql/generated/schema.ts` に分け、typescript-operations は `importSchemaTypesFrom` でそれを参照する。`lib/graphql/index.ts` が両方を再エクスポートするので、呼び出し側の import 先は変わらない
+- `defaultScalarType: "any"` で、`bigint`・`numeric`・`timestamptz` の型をこれまでと同じ `any` にする
+- `reactQueryVersion: 5`
+
+### Consequences
+
+- フックと fetcher の第 1 引数（クライアント）が無くなるので、5 つの repository から `graphQLClient` を消す
+- `getKey` の形（`["GetPosts", variables]`）は変わらない。SSG で dehydrate したキーとデータは、47 経路とも基準と同じ（evidence.md の段階 8）

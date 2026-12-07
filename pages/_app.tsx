@@ -1,5 +1,5 @@
 import {
-  Hydrate,
+  HydrationBoundary,
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
@@ -72,11 +72,11 @@ function MyApp({ Component, pageProps }: AppProps) {
 
       <UnflexibleProvider config={config}>
         <QueryClientProvider client={queryClient}>
-          <Hydrate state={pageProps.dehydratedState}>
+          <HydrationBoundary state={pageProps.dehydratedState}>
             <StoreProvider>
               <Component {...pageProps} />
             </StoreProvider>
-          </Hydrate>
+          </HydrationBoundary>
         </QueryClientProvider>
       </UnflexibleProvider>
     </>

@@ -15,12 +15,12 @@
 - ブランチはセッションが指定する `claude/gifted-hamilton-2x0qp0` を使う
 - 使っていないパッケージはすべて消す。コードと設定から参照がないことを `git grep` で確かめたもの: @sendgrid/mail、cross-var、urql、react-transition-group、@graphql-codegen/typescript-graphql-request、@graphql-codegen/typescript-resolvers、@graphql-codegen/typescript-urql、@types/styled-components（styled-components 6 は型を同梱する）
 - `.babelrc` を消し、styled-components の変換は Next.js の SWC（`compiler.styledComponents`）に移す。それに伴い babel-plugin-styled-components・babel-plugin-polished を消す（polished は実行時の関数として残る）
-- graphql-request は実行時のコード（`lib/graphql/index.ts`）が import しているのに devDependencies 経由でしか入っていなかったので、直接の依存にする。graphql は graphql-request の peer として依存に加える
+- graphql-request は実行時のコード（`lib/graphql/index.ts`）が import しているのに devDependencies 経由でしか入っていなかったので、段階 2 で直接の依存にした。コード生成を上げる段階で、生成コードの取得を `fetch` に変えて graphql-request を消す（adr.md の ADR-003）。graphql はコード生成だけが使うので devDependencies に置く
 - ress（unflexible-ui-core が同梱していた CSS リセット）は、同梱していた版と同じ ress 5.0.2 を依存にして読み込む。変更前はブラウザでだけ `<head>` の末尾に足していた。読み込む位置の判断は `adr.md`
 - browserslist の `ie 11` は Next.js 13 以降が対応しないので外す
 - Next.js 16 は Node 20.9 以上を要る。`package.json` の `engines.node` を `mise.toml` と同じ 22 系にし、Vercel のビルドもその版にそろえる
 - @types/node は実行環境の Node（22 系）に合わせる
-- コード生成（`npm run generate`）は本番 API を読むので、この環境ではモック GraphQL（`lib/graphql/graphql.schema.json` と同じスキーマを返す）を `GRAPHQL_ENDPOINT` に指して実行する
+- コード生成（`npm run generate`）は本番 API を読むので、この環境ではモック GraphQL（`lib/graphql/graphql.schema.json` と同じスキーマを返す）を `GRAPHQL_ENDPOINT` に指して実行する。`graphql.schema.json` はモックの introspection で上書きされるので、コミットせず元に戻す（本番のスキーマはこの環境から読めない）
 - unflexible-ui の props のうち、どの呼び出しも渡していないもの（GridRow・Stacked の `height`・`gradient`・`imageSrcSet` など）は移植しない。どの版でも無視されていた `isSection` は呼び出し側から消す
 - 段階ごとに確かめたこと（ビルドの結果・移行ガイドで当たった項目とその扱い）は `.thread/49/evidence.md` に書く。設計判断は `.thread/49/adr.md`
 
