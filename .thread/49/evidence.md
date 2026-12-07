@@ -47,3 +47,14 @@
 - `next build`: 成功
 - HTTP の確認: Next.js 15 が head の管理を `data-next-head` 属性に変え、`next-head-count` を出さなくなった。これらを除くと、基準との差は、事前生成した HTML が参照する `nomodule` の polyfills チャンクの名前が出力されたファイルと食い違い 404 になる点だけ（Babel で変換している間の問題。段階 7 で確かめる）
 - 段階 5 の確認は Next.js 14 のサーバーに対して行えていた。段階 6 の最初の確認は前の段階のサーバーが残っていて無効だったので、ポートで止めて、返る buildId が `.next/BUILD_ID` と一致することを確かめてからやり直した
+
+### 7. React 19.3.1・styled-components 6.7.0・SWC
+
+- `.babelrc`（babel-plugin-styled-components）を消し、`next.config.js` の `compiler.styledComponents` に置き換えた。styled-components 6 は型を同梱するので @types/styled-components を消した
+- `next build`: 成功
+- HTTP の確認: 段階 6 の polyfills の 404 は消えた（SWC で変換すると、HTML が参照するチャンクと出力が一致する）。47 経路とも SSR の HTML に styled-components のスタイルがある。基準との差は、段階 4〜6 の head の印と、React 19 が `<meta charSet>`・`<meta name="viewport">` を head の先頭に置く順番だけ
+- 画面（1280px・375px、47 経路）: React 19 は `<img>` の preload の `<link>` を `<body>` の先頭に出す（Pages Router では head と別に描画するため）。表示されない要素なので比較から除いた。残った差は次のとおりで、どれも変更によるものではない
+  - `next-route-announcer` の `<p>` の位置（Next.js 15 の内部の要素）
+  - `/no-such-page`: Next.js 15 の既定の 404 ページのフォントと行の高さ（文言は同じ）
+  - トップのスライダーとニュースの流れる帯の位置、Wrap の左右の margin（記録した瞬間による。段階 3 でも両方向に出た）
+- コンソール: 47 経路とも基準と同じ
