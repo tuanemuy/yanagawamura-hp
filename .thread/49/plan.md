@@ -28,35 +28,35 @@
 
 観測方法: B = `browser`（agent-browser）、C = コマンド出力、T = 自動テスト
 
-| # | 要求の項目（Issue の文） | AC | 観測 |
-|---|---|---|---|
-| R1 | @sendgrid/mail を消す | package.json・lock に無く、コードに参照が無い | C |
-| R2 | cross-var を消す | 同上 | C |
-| R3 | eslint・eslint-config-next・`.eslintrc.json` の扱いを決める（答え: 消す） | 3 つとも無い。`npm run lint`（biome）が通る | C |
-| R4 | `npm run export` を使っていなければ消す | scripts に `export` が無い | C |
-| R5 | unflexible-ui-core / unflexible-ui-next-page の扱いを決める（答え: 移植） | 2 パッケージが依存に無く、32 ファイルの import が移植先を指す。AC-V で見た目が変わらない | C, B |
-| R6 | next を上げる（12 → 13 → 14 → 15 → 16、各段階で移行ガイドを確認） | next が 16.5.1。段階ごとのコミットがあり、各段階で `next build` が通った記録と、移行ガイドの項目のうちこのリポジトリに当たるもの（`next.config.js`・`middleware.ts`・`_document`・`_app`・API ルート・`getStaticProps`/`getStaticPaths`）とその扱いが evidence.md にある | C |
-| R6a | 使っていないパッケージを先に消す | 最初のコミットで R1・R2・R3・R10 と未使用の削除をする | C |
-| R6b | メジャーを上げずに済むものを `npm update` で上げる | 2 つ目のコミットが範囲内の更新だけで、ビルドが通る | C |
-| R7 | react / react-dom を上げる | 19.3.1 | C |
-| R8 | styled-components を上げる | 6.7.0。サーバーが返す HTML に styled-components の `<style>` と、それが指すクラスが入っている。開発ビルドで、スタイル用の props が DOM に漏れた警告が出ない | C, B |
-| R9 | @tanstack/react-query を上げる | 5.108.6。SSG で取得したデータが初回 HTML に入っている。クライアントで取得する経路（一覧の 2 ページ目、fallback で描く詳細ページ）が基準と同じに表示される（AC-V） | C, B |
-| R10 | urql を上げる | 未使用のため削除（R1 と同じ確かめ方） | C |
-| R11 | swiper を上げる | 14.5.0。トップのスライダーが自動で送られ、前後ボタンとページネーションで切り替わる。ニュースのヘッドラインが自動で流れる（loop・free mode）。いずれも基準と同じ | C, B |
-| R12 | nodemailer を上げる | 10.6.4。AC-F のメールが届き、SMTP が失敗したときは AC-F の失敗の表示になる | C, B |
-| R13 | date-fns を上げる | 4.4.0。ニュースの日付表示が基準と同じ | C, B |
-| R14 | typescript を上げる | 7.0.2。Next.js の型検査と両立しない場合は両立する最新版にし、理由を adr.md に書く。新しい版で使えない `tsconfig.json` の設定は置き換える。`tsc --noEmit` が通る | C |
-| R15 | @graphql-codegen/* を上げる | 使っている 5 つ（cli・introspection・typescript・typescript-operations・typescript-react-query）が最新版。`npm run generate` で生成し直したコードでビルドが通る | C |
-| R16 | eslint / eslint-config-next を上げる | R3 で削除 | C |
-| R17 | @biomejs/biome を上げる | 2.6.10。`biome migrate` で `biome.json` を新しい形式にする。`npm run lint` の error は変更前（Biome 2.1.3 で 24 件）と同じ規則・箇所だけで、新しい版が加えた規則の error は直す | C |
-| R18 | 残りの更新（`npm outdated` の全体） | `npm outdated` に残るのは、理由を evidence.md に書いたものだけ（ress 5.0.2 の固定、@types/node を Node 22 に合わせる、R14 の逃げ道） | C |
-| R19 | `next build` が通る | モック API（GraphQL・REST）を相手に `next build` が成功する | C |
-| R19a | Vercel のプレビューでも確かめる | PR に付く Vercel のデプロイが成功する。状態をこの環境から読めないときは未観測として報告する | C |
-| R20 | 全ページの表示（ページは `pages/` から数える: 下の 47 経路） | AC-V、AC-H | B, C |
-| R21 | お問い合わせフォームの送信 | AC-F | B |
-| R22 | Basic 認証（`BASIC_AUTH=required`）の動き | AC-A | C |
-| R23 | `/guide` の rewrites と headers が効いている | AC-G | C |
-| R24 | `npm audit` の critical・high が残っていない | `npm audit` の critical・high が 0 | C |
+| #    | 要求の項目（Issue の文）                                                  | AC                                                                                                                                                                                                                                                                       | 観測 |
+| ---- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---- |
+| R1   | @sendgrid/mail を消す                                                     | package.json・lock に無く、コードに参照が無い                                                                                                                                                                                                                            | C    |
+| R2   | cross-var を消す                                                          | 同上                                                                                                                                                                                                                                                                     | C    |
+| R3   | eslint・eslint-config-next・`.eslintrc.json` の扱いを決める（答え: 消す） | 3 つとも無い。`npm run lint`（biome）が通る                                                                                                                                                                                                                              | C    |
+| R4   | `npm run export` を使っていなければ消す                                   | scripts に `export` が無い                                                                                                                                                                                                                                               | C    |
+| R5   | unflexible-ui-core / unflexible-ui-next-page の扱いを決める（答え: 移植） | 2 パッケージが依存に無く、32 ファイルの import が移植先を指す。AC-V で見た目が変わらない                                                                                                                                                                                 | C, B |
+| R6   | next を上げる（12 → 13 → 14 → 15 → 16、各段階で移行ガイドを確認）         | next が 16.5.1。段階ごとのコミットがあり、各段階で `next build` が通った記録と、移行ガイドの項目のうちこのリポジトリに当たるもの（`next.config.js`・`middleware.ts`・`_document`・`_app`・API ルート・`getStaticProps`/`getStaticPaths`）とその扱いが evidence.md にある | C    |
+| R6a  | 使っていないパッケージを先に消す                                          | 最初のコミットで R1・R2・R3・R10 と未使用の削除をする                                                                                                                                                                                                                    | C    |
+| R6b  | メジャーを上げずに済むものを `npm update` で上げる                        | 2 つ目のコミットが範囲内の更新だけで、ビルドが通る                                                                                                                                                                                                                       | C    |
+| R7   | react / react-dom を上げる                                                | 19.3.1                                                                                                                                                                                                                                                                   | C    |
+| R8   | styled-components を上げる                                                | 6.7.0。サーバーが返す HTML に styled-components の `<style>` と、それが指すクラスが入っている。開発ビルドで、スタイル用の props が DOM に漏れた警告が出ない                                                                                                              | C, B |
+| R9   | @tanstack/react-query を上げる                                            | 5.108.6。SSG で取得したデータが初回 HTML に入っている。クライアントで取得する経路（一覧の 2 ページ目、fallback で描く詳細ページ）が基準と同じに表示される（AC-V）                                                                                                        | C, B |
+| R10  | urql を上げる                                                             | 未使用のため削除（R1 と同じ確かめ方）                                                                                                                                                                                                                                    | C    |
+| R11  | swiper を上げる                                                           | 14.5.0。トップのスライダーが自動で送られ、前後ボタンとページネーションで切り替わる。ニュースのヘッドラインが自動で流れる（loop・free mode）。いずれも基準と同じ                                                                                                          | C, B |
+| R12  | nodemailer を上げる                                                       | 10.6.4。AC-F のメールが届き、SMTP が失敗したときは AC-F の失敗の表示になる                                                                                                                                                                                               | C, B |
+| R13  | date-fns を上げる                                                         | 4.4.0。ニュースの日付表示が基準と同じ                                                                                                                                                                                                                                    | C, B |
+| R14  | typescript を上げる                                                       | 7.0.2。Next.js の型検査と両立しない場合は両立する最新版にし、理由を adr.md に書く。新しい版で使えない `tsconfig.json` の設定は置き換える。`tsc --noEmit` が通る                                                                                                          | C    |
+| R15  | @graphql-codegen/* を上げる                                               | 使っている 5 つ（cli・introspection・typescript・typescript-operations・typescript-react-query）が最新版。`npm run generate` で生成し直したコードでビルドが通る                                                                                                          | C    |
+| R16  | eslint / eslint-config-next を上げる                                      | R3 で削除                                                                                                                                                                                                                                                                | C    |
+| R17  | @biomejs/biome を上げる                                                   | 2.6.10。`biome migrate` で `biome.json` を新しい形式にする。`npm run lint` の error は変更前（Biome 2.1.3 で 24 件）と同じ規則・箇所だけで、新しい版が加えた規則の error は直す                                                                                          | C    |
+| R18  | 残りの更新（`npm outdated` の全体）                                       | `npm outdated` に残るのは、理由を evidence.md に書いたものだけ（ress 5.0.2 の固定、@types/node を Node 22 に合わせる、R14 の逃げ道）                                                                                                                                     | C    |
+| R19  | `next build` が通る                                                       | モック API（GraphQL・REST）を相手に `next build` が成功する                                                                                                                                                                                                              | C    |
+| R19a | Vercel のプレビューでも確かめる                                           | PR に付く Vercel のデプロイが成功する。状態をこの環境から読めないときは未観測として報告する                                                                                                                                                                              | C    |
+| R20  | 全ページの表示（ページは `pages/` から数える: 下の 47 経路）              | AC-V、AC-H                                                                                                                                                                                                                                                               | B, C |
+| R21  | お問い合わせフォームの送信                                                | AC-F                                                                                                                                                                                                                                                                     | B    |
+| R22  | Basic 認証（`BASIC_AUTH=required`）の動き                                 | AC-A                                                                                                                                                                                                                                                                     | C    |
+| R23  | `/guide` の rewrites と headers が効いている                              | AC-G                                                                                                                                                                                                                                                                     | C    |
+| R24  | `npm audit` の critical・high が残っていない                              | `npm audit` の critical・high が 0                                                                                                                                                                                                                                       | C    |
 
 ### AC-V 全ページの表示
 
@@ -69,8 +69,8 @@
   - 一覧は `.thread/49/` の外、作業用の `pages.txt` にあり、根拠にそのまま載せる
 - モード: `next build && next start`（本番と同じ）。開発ビルドの警告は R8 で別に見る
 - 画面幅: 1500・1280・900・600・375px。プロジェクトは対象の画面幅を定めていない。区切りはすべて `max-width` で、`variables/screens.ts` と unflexible-ui の xs=481 / s=768 / m=1069 / l=1442、ヘッダーの 1192 がある。1500 は XL（既定）、1280 は L（ヘッダーは 1192 より広い側）、900 は M（ヘッダーは狭い側）、600 は S、375 は XS の帯に入る
-- 期待: 各経路・各画面幅で、ページ全体のスクリーンショットが基準と同じ配置・余白・文字・画像になる。差はスライダーの位置のように時間で変わる部分だけ
-- 期待: 1280px と 375px で、全要素の算出スタイル（表示・位置・大きさ・余白・文字・色・枠・flex・grid・カーソルなど 60 項目）が基準と同じ
+- 期待: 各経路・各画面幅で、ページ全体のスクリーンショットが基準と同じ配置・余白・文字・画像になる。差はスライダーの位置のように時間で変わる部分と、ADR-005 のフレームワーク・ライブラリの既定の見た目（Next.js の既定の 404 ページ、swiper の前後の矢印）だけ
+- 期待: 1280px と 375px で、全要素の算出スタイル（表示・位置・大きさ・余白・文字・色・枠・flex・grid・カーソルなど 60 項目）が基準と同じ。差は上と同じものだけ
 - 期待: コンソールのエラーと警告は基準と同じものだけ
 - ページ送り（2 ページ目へ）とヘッダーのメニュー開閉が基準と同じに動く
 

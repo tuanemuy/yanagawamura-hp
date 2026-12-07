@@ -53,7 +53,7 @@
 - `.babelrc`（babel-plugin-styled-components）を消し、`next.config.js` の `compiler.styledComponents` に置き換えた。styled-components 6 は型を同梱するので @types/styled-components を消した
 - `next build`: 成功
 - HTTP の確認: 段階 6 の polyfills の 404 は消えた（SWC で変換すると、HTML が参照するチャンクと出力が一致する）。47 経路とも SSR の HTML に styled-components のスタイルがある。基準との差は、段階 4〜6 の head の印と、React 19 が `<meta charSet>`・`<meta name="viewport">` を head の先頭に置く順番だけ
-- 画面（1280px・375px、47 経路）: React 19 は `<img>` の preload の `<link>` を `<body>` の先頭に出す（Pages Router では head と別に描画するため）。表示されない要素なので比較から除いた。残った差は次のとおりで、どれも変更によるものではない
+- 画面（1280px・375px、47 経路）: React 19 は `<img>` の preload の `<link>` を `<body>` の先頭に出す（Pages Router では head と別に描画するため）。表示されない要素なので比較から除いた。残った差は次のとおり。Next.js 15 の内部の要素と既定の 404 ページ（ADR-005）、記録した瞬間によるもので、このリポジトリのコードが出す要素の差は無い
   - `next-route-announcer` の `<p>` の位置（Next.js 15 の内部の要素）
   - `/no-such-page`: Next.js 15 の既定の 404 ページのフォントと行の高さ（文言は同じ）
   - トップのスライダーとニュースの流れる帯の位置、Wrap の左右の margin（記録した瞬間による。段階 3 でも両方向に出た）
@@ -112,3 +112,4 @@
   - GraphQL がエラーを返す: 「上手く問い合わせできませんでした。」のポップアップ、メールは出ない
   - SMTP が止まっている: mutation は届き、同じポップアップが出る
 - ニュースの日付（date-fns 4）: 一覧・ヘッドライン・詳細の表示が基準と同じ（スクリーンショットと算出スタイル）
+- Vercel: PR の HEAD のプレビューのデプロイは成功（GitHub のデプロイの状態）。プレビューの URL はこの環境のプロキシが通さないので、ページは開いていない
