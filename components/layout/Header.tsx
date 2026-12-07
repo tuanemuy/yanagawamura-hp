@@ -93,7 +93,7 @@ export const Header = ({ title }: Props) => {
         </Menu>
       </div>
 
-      <Hamburger expanded={expanded}>
+      <Hamburger $expanded={expanded}>
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
@@ -322,7 +322,7 @@ const Menu = styled.ul`
 `;
 
 type HamburgerProps = {
-  expanded: boolean;
+  $expanded: boolean;
 };
 
 const Hamburger = styled.div<HamburgerProps>`
@@ -391,7 +391,7 @@ const Hamburger = styled.div<HamburgerProps>`
     }
 
     ${(p) =>
-      p.expanded &&
+      p.$expanded &&
       `
       transform: rotate(-360deg);
 
@@ -429,7 +429,7 @@ const Hamburger = styled.div<HamburgerProps>`
     pointer-events: auto;
 
     ${(p) =>
-      p.expanded &&
+      p.$expanded &&
       `
       transform: translateX(-100vw);
     `}

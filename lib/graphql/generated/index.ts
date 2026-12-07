@@ -465,8 +465,8 @@ export class TypedDocumentString<TResult, TVariables>
 export const GetCategoriesDocument = new TypedDocumentString(`
     query GetCategories($post_type_slug: [String!] = []) {
   category(
-    order_by: {id: asc}
-    where: {post_type: {slug: {_in: $post_type_slug}}}
+    order_by: { id: asc }
+    where: { post_type: { slug: { _in: $post_type_slug } } }
   ) {
     id
     slug
@@ -552,8 +552,8 @@ useGetCategoriesQuery.fetcher = (variables?: GetCategoriesQueryVariables) =>
   );
 
 export const GetCategorizedPostsDocument = new TypedDocumentString(`
-    query GetCategorizedPosts($category_id: Int!, $limit: Int = 10, $offset: Int = 0, $order_by: [post_order_by!] = {created_at: desc}, $post_type_slug: [String!] = []) {
-  post_type(where: {slug: {_in: $post_type_slug}}) {
+    query GetCategorizedPosts($category_id: Int!, $limit: Int = 10, $offset: Int = 0, $order_by: [post_order_by!] = { created_at: desc }, $post_type_slug: [String!] = []) {
+  post_type(where: { slug: { _in: $post_type_slug } }) {
     id
     slug
     name
@@ -566,7 +566,12 @@ export const GetCategorizedPostsDocument = new TypedDocumentString(`
       limit: $limit
       offset: $offset
       order_by: $order_by
-      where: {_and: {deleted_at: {_is_null: true}, post_type: {slug: {_in: $post_type_slug}}}}
+      where: {
+        _and: {
+          deleted_at: { _is_null: true }
+          post_type: { slug: { _in: $post_type_slug } }
+        }
+      }
     ) {
       id
       title
@@ -575,14 +580,14 @@ export const GetCategorizedPostsDocument = new TypedDocumentString(`
         slug
         name
       }
-      tags(order_by: {tag_id: asc}) {
+      tags(order_by: { tag_id: asc }) {
         tag {
           id
           slug
           name
         }
       }
-      revisions(order_by: {created_at: desc}) {
+      revisions(order_by: { created_at: desc }) {
         id
         created_at
         values {
@@ -616,7 +621,7 @@ export const GetCategorizedPostsDocument = new TypedDocumentString(`
               id
               title
               created_at
-              revisions(order_by: {created_at: desc}) {
+              revisions(order_by: { created_at: desc }) {
                 id
                 created_at
                 values {
@@ -677,7 +682,12 @@ export const GetCategorizedPostsDocument = new TypedDocumentString(`
       created_at
     }
     posts_aggregate(
-      where: {_and: {deleted_at: {_is_null: true}, post_type: {slug: {_in: $post_type_slug}}}}
+      where: {
+        _and: {
+          deleted_at: { _is_null: true }
+          post_type: { slug: { _in: $post_type_slug } }
+        }
+      }
     ) {
       aggregate {
         count
@@ -854,14 +864,14 @@ export const GetPostDocument = new TypedDocumentString(`
       slug
       name
     }
-    tags(order_by: {tag_id: asc}) {
+    tags(order_by: { tag_id: asc }) {
       tag {
         id
         slug
         name
       }
     }
-    revisions(order_by: {created_at: desc}) {
+    revisions(order_by: { created_at: desc }) {
       id
       created_at
       values {
@@ -901,7 +911,7 @@ export const GetPostDocument = new TypedDocumentString(`
             id
             title
             created_at
-            revisions(order_by: {created_at: desc}) {
+            revisions(order_by: { created_at: desc }) {
               id
               created_at
               values {
@@ -964,7 +974,7 @@ export const GetPostDocument = new TypedDocumentString(`
       id
       slug
       name
-      fields(order_by: {order: asc}) {
+      fields(order_by: { order: asc }) {
         id
         slug
         name
@@ -1051,8 +1061,8 @@ useGetPostQuery.fetcher = (variables: GetPostQueryVariables) =>
   fetcher<GetPostQuery, GetPostQueryVariables>(GetPostDocument, variables);
 
 export const GetPostsDocument = new TypedDocumentString(`
-    query GetPosts($post_type_slug: [String!] = [], $limit: Int = 10, $offset: Int = 0, $order_by: [post_order_by!] = {created_at: desc}) {
-  post_type(where: {slug: {_in: $post_type_slug}}) {
+    query GetPosts($post_type_slug: [String!] = [], $limit: Int = 10, $offset: Int = 0, $order_by: [post_order_by!] = { created_at: desc }) {
+  post_type(where: { slug: { _in: $post_type_slug } }) {
     id
     slug
     name
@@ -1061,7 +1071,12 @@ export const GetPostsDocument = new TypedDocumentString(`
     limit: $limit
     offset: $offset
     order_by: $order_by
-    where: {_and: {deleted_at: {_is_null: true}, post_type: {slug: {_in: $post_type_slug}}}}
+    where: {
+      _and: {
+        deleted_at: { _is_null: true }
+        post_type: { slug: { _in: $post_type_slug } }
+      }
+    }
   ) {
     id
     title
@@ -1070,14 +1085,14 @@ export const GetPostsDocument = new TypedDocumentString(`
       slug
       name
     }
-    tags(order_by: {tag_id: asc}) {
+    tags(order_by: { tag_id: asc }) {
       tag {
         id
         slug
         name
       }
     }
-    revisions(order_by: {created_at: desc}) {
+    revisions(order_by: { created_at: desc }) {
       id
       created_at
       values {
@@ -1117,7 +1132,7 @@ export const GetPostsDocument = new TypedDocumentString(`
             id
             title
             created_at
-            revisions(order_by: {created_at: desc}) {
+            revisions(order_by: { created_at: desc }) {
               id
               created_at
               values {
@@ -1184,7 +1199,12 @@ export const GetPostsDocument = new TypedDocumentString(`
     created_at
   }
   post_aggregate(
-    where: {_and: {deleted_at: {_is_null: true}, post_type: {slug: {_in: $post_type_slug}}}}
+    where: {
+      _and: {
+        deleted_at: { _is_null: true }
+        post_type: { slug: { _in: $post_type_slug } }
+      }
+    }
   ) {
     aggregate {
       count
@@ -1256,8 +1276,8 @@ useGetPostsQuery.fetcher = (variables?: GetPostsQueryVariables) =>
   fetcher<GetPostsQuery, GetPostsQueryVariables>(GetPostsDocument, variables);
 
 export const GetTaggedPostsDocument = new TypedDocumentString(`
-    query GetTaggedPosts($tag_id: Int!, $limit: Int = 10, $offset: Int = 0, $order_by: [post_tag_order_by!] = {post: {created_at: desc}}, $post_type_slug: [String!] = []) {
-  post_type(where: {slug: {_in: $post_type_slug}}) {
+    query GetTaggedPosts($tag_id: Int!, $limit: Int = 10, $offset: Int = 0, $order_by: [post_tag_order_by!] = { post: { created_at: desc } }, $post_type_slug: [String!] = []) {
+  post_type(where: { slug: { _in: $post_type_slug } }) {
     id
     slug
     name
@@ -1270,7 +1290,14 @@ export const GetTaggedPostsDocument = new TypedDocumentString(`
       limit: $limit
       offset: $offset
       order_by: $order_by
-      where: {post: {_and: {deleted_at: {_is_null: true}, post_type: {slug: {_in: $post_type_slug}}}}}
+      where: {
+        post: {
+          _and: {
+            deleted_at: { _is_null: true }
+            post_type: { slug: { _in: $post_type_slug } }
+          }
+        }
+      }
     ) {
       post {
         id
@@ -1280,14 +1307,14 @@ export const GetTaggedPostsDocument = new TypedDocumentString(`
           slug
           name
         }
-        tags(order_by: {tag_id: asc}) {
+        tags(order_by: { tag_id: asc }) {
           tag {
             id
             slug
             name
           }
         }
-        revisions(order_by: {created_at: desc}) {
+        revisions(order_by: { created_at: desc }) {
           id
           created_at
           values {
@@ -1321,7 +1348,7 @@ export const GetTaggedPostsDocument = new TypedDocumentString(`
                 id
                 title
                 created_at
-                revisions(order_by: {created_at: desc}) {
+                revisions(order_by: { created_at: desc }) {
                   id
                   created_at
                   values {
@@ -1383,7 +1410,14 @@ export const GetTaggedPostsDocument = new TypedDocumentString(`
       }
     }
     posts_aggregate(
-      where: {post: {_and: {deleted_at: {_is_null: true}, post_type: {slug: {_in: $post_type_slug}}}}}
+      where: {
+        post: {
+          _and: {
+            deleted_at: { _is_null: true }
+            post_type: { slug: { _in: $post_type_slug } }
+          }
+        }
+      }
     ) {
       aggregate {
         count
@@ -1464,7 +1498,7 @@ useGetTaggedPostsQuery.fetcher = (variables: GetTaggedPostsQueryVariables) =>
 
 export const GetTagsDocument = new TypedDocumentString(`
     query GetTags {
-  tag(order_by: {id: asc}) {
+  tag(order_by: { id: asc }) {
     id
     slug
     name

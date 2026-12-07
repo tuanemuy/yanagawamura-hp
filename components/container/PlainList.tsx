@@ -8,7 +8,7 @@ type Props = {
 
 export const PlainList = ({ items, border }: Props) => {
   return (
-    <Component border={border}>
+    <Component $border={border}>
       {items.map((item: ReactNode) => {
         return item;
       })}
@@ -17,20 +17,20 @@ export const PlainList = ({ items, border }: Props) => {
 };
 
 type ComponentProps = {
-  border?: string;
+  $border?: string;
 };
 
 const Component = styled.ul<ComponentProps>`
   list-style: none;
 
   ${(p) =>
-    p.border &&
+    p.$border &&
     `
     > li {
-      border-top: ${p.border};
+      border-top: ${p.$border};
 
       &:last-child {
-        border-bottom: ${p.border};
+        border-bottom: ${p.$border};
       }
     }
   `}

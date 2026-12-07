@@ -83,3 +83,31 @@
 - 画面（1280px・375px、47 経路）: トップ以外は段階 7 と同じ差だけ。コンソールは 47 経路とも基準と同じ
 - トップのスライダー（1280・1500・1920・375px で、21 秒の自動送り、次へ 4 回・前へ 5 回）: 中央の 1 枚の左右に隣のスライドがあるか、点の数と現在の点、ヘッドラインが画面幅を隙間なく埋めているかを記録し、基準と各時点で一致した
 - トップの算出スタイルで残る差: 前後の矢印（swiper 11 で SVG になった。幅 27px→44px、端からの距離 10px→4px、記号の位置の差は 2px ほど）と、複製の数が違うことによるスライドの並びと `transform`
+
+### 10. 残りの更新と、styled-components 6 で DOM に漏れていた props
+
+- date-fns 4.4.0（`format` だけを使う）、nodemailer 10.6.4・@types/nodemailer 8.0.2、dotenv 18.0.10、dotenv-cli 11.1.0、graphql 17.1.0、@types/node 22.20.7。`package.json` に `engines.node: "22.x"` を足した（`mise.toml` の Node 22.23.5 と同じ系）
+- nodemailer 8〜10 の破壊的変更（エラーコード `NoAuth` の名前、リモートのファイル取得の TLS 検証、Node 20 以上）は、このコードが使う範囲に当たらない。@types/nodemailer 8 で `SentMessageInfo.pending` が省略できる型になったので、`pages/api/contact.ts` で `result.pending ?? []` にした（SMTP の送信では `pending` が無く、これまでも `undefined` を足してから `filter(Boolean)` で落としていた）
+- dotenv 18 も `dotenv` という名前のコマンドを入れるので、`dotenv-cli` のコマンドと名前がぶつかり、`npm run generate` が dotenv 18 のコマンドで動いて失敗した。スクリプトを dotenv-cli のもう一つの名前 `dotenv-cli` で呼ぶようにした。dotenv 17 以降は読み込むたびに 1 行出力するので、`lib/graphql/codegen.js` の `config()` に `quiet: true` を渡した
+- graphql 17 で生成コードのクエリ文字列の空白だけが変わった（送るクエリの意味は同じ）
+- 開発ビルド（`next dev`）で 47 経路を開くと、styled-components 6 が未知の props を DOM に渡したという警告と React の警告が出た（`expanded`・`avoidHeader`・`active`・`reverse`・`border`）。styled-components 5 は HTML の属性として正しくない props を落としていた。7 つのコンポーネントで、これらをスタイル用の `$` 付きの props にした（コンポーネントの外から渡す props の名前は変えていない）。`color`・`scale` は HTML の属性として正しいので、変更前も今も DOM に出る
+- `npm outdated` に残るのは @types/node（Node 22 に合わせて 22 系）と ress（ADR-002 で 5.0.2 に固定）だけ
+- `npm audit`: moderate 3 件、critical・high 0 件。moderate は @graphql-codegen/cli が使う graphql-config の minimatch で、開発時だけ使う。npm が示す直し方は @graphql-codegen/cli を 5 系に下げるもの
+
+## 最終の確認（段階 10 のビルド）
+
+- `tsc --noEmit`: 成功。`npm run lint`: error 24 件（変更前と同じ規則・箇所）。`next build`: 成功
+- HTTP（47 経路の `<head>`）: 基準と同じ。違うのは、React 19 が `<meta charSet>` を先頭に置く順番、Next.js 15 以降の head の印（`data-next-head`・`next-head-count`・preconnect の `<link>`）、ISR のページの `Cache-Control` が `stale-while-revalidate` から `stale-while-revalidate=31535940` になったこと（Next.js 15 以降の `expireTime` の既定の 1 年）
+- Basic 認証（7 経路 × 4 通り）・`/guide` の rewrites と headers: 基準と同じ。malformed の Authorization で 500 になるのも変更前と同じ
+- SSG のデータ: 47 経路の `dehydratedState` が基準と同じ
+- 画面（47 経路 × 1500・1280・900・600・375px）: 算出スタイル（1280・375px）の差は段階 7・9 と同じもの（Next.js 15 の既定の 404 ページ、`next-route-announcer`、トップのスライダー、Wrap の左右の margin）。スクリーンショットで差が大きかった 1500px の `/event`・`/event/category/6`・`/restaurant/tag/1`、1280px の `/event`、900px の `/shop/tag/2` は、ページが狭い幅で描かれた瞬間を撮ったもの。基準のサーバーも同じページを 3 回ずつ撮ると 15 回中 6 回、基準を最初に撮ったものと大きく違った（新しいほうは 15 回中 2 回）。新しいほうは、どのページも基準の画像と画素まで一致する回があった
+- コンソール（`next start`）: 5 つの画面幅の 47 経路とも基準と同じ
+- 開発ビルドのコンソール: 基準と同じ（どちらも `/restaurant/15`・`/restaurant/25` で key の警告だけ）
+- ページ送りとヘッダーのメニュー（`/news`、1280・375px）: メニューの開閉、2 ページ目へ（`?page=2` と表示する記事）、1 ページ目へ戻る、が基準と同じ
+- トップのスライダー: 段階 9 の確かめ方で基準と一致
+- お問い合わせフォーム（基準と新しいほうで同じ手順）
+  - 必須項目が空: 4 項目に「正しく入力してください」が出て、mutation もメールも出ない
+  - 正しく入力: mutation 1 件（入力どおりの値）、メール 2 通（問い合わせ者宛て・通知先宛て。件名・本文とも基準と同じ）、`/contact/thanks` に移る
+  - GraphQL がエラーを返す: 「上手く問い合わせできませんでした。」のポップアップ、メールは出ない
+  - SMTP が止まっている: mutation は届き、同じポップアップが出る
+- ニュースの日付（date-fns 4）: 一覧・ヘッドライン・詳細の表示が基準と同じ（スクリーンショットと算出スタイル）
