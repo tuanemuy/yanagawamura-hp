@@ -23,7 +23,10 @@ import {
 
 type GetEventVariables = {
   id: number;
-  options?: Omit<UseQueryOptions<GetPostQuery, unknown, GetPostQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetPostQuery, unknown, GetPostQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetEventPrefetcher({ id }: GetEventVariables) {
@@ -53,7 +56,10 @@ type GetEventsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: Omit<UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetEventsPrefetcher({
@@ -87,7 +93,8 @@ export function useGetEvents({
   orderBy,
   options,
 }: GetEventsVariables) {
-  const getEvents = useGetPostsQuery({
+  const getEvents = useGetPostsQuery(
+    {
       post_type_slug: ["event"],
       limit: limit || 9,
       offset: offset || 0,
@@ -118,7 +125,10 @@ type GetTaggedEventsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Tag_Order_By[] | Post_Tag_Order_By>;
-  options?: Omit<UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetTaggedEventsPrefetcher({
@@ -156,7 +166,8 @@ export function useGetTaggedEvents({
   orderBy,
   options,
 }: GetTaggedEventsVariables) {
-  const getTaggedEvents = useGetTaggedPostsQuery({
+  const getTaggedEvents = useGetTaggedPostsQuery(
+    {
       tag_id: tagId,
       post_type_slug: ["event"],
       limit: limit || 9,
@@ -191,7 +202,14 @@ type GetCategorizedEventsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: Omit<UseQueryOptions<GetCategorizedPostsQuery, unknown, GetCategorizedPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<
+      GetCategorizedPostsQuery,
+      unknown,
+      GetCategorizedPostsQuery
+    >,
+    "queryKey"
+  >;
 };
 
 export function getGetCategorizedEventsPrefetcher({
@@ -229,7 +247,8 @@ export function useGetCategorizedEvents({
   orderBy,
   options,
 }: GetCategorizedEventsVariables) {
-  const getCategorizedEvents = useGetCategorizedPostsQuery({
+  const getCategorizedEvents = useGetCategorizedPostsQuery(
+    {
       category_id: categoryId,
       post_type_slug: ["event"],
       limit: limit || 9,

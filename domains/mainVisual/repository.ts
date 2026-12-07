@@ -13,7 +13,10 @@ type GetMainVisualsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: Omit<UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetMainVisualsPrefetcher({
@@ -47,7 +50,8 @@ export function useGetMainVisuals({
   orderBy,
   options,
 }: GetMainVisualsVariables) {
-  const getMainVisuals = useGetPostsQuery({
+  const getMainVisuals = useGetPostsQuery(
+    {
       post_type_slug: ["main_visual"],
       limit: limit || 9,
       offset: offset || 0,

@@ -23,7 +23,10 @@ import { Shop } from "./";
 
 type GetShopVariables = {
   id: number;
-  options?: Omit<UseQueryOptions<GetPostQuery, unknown, GetPostQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetPostQuery, unknown, GetPostQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetShopPrefetcher({ id }: GetShopVariables) {
@@ -52,7 +55,10 @@ type GetShopsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: Omit<UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetShopsPrefetcher({
@@ -86,7 +92,8 @@ export function useGetShops({
   orderBy,
   options,
 }: GetShopsVariables) {
-  const getShops = useGetPostsQuery({
+  const getShops = useGetPostsQuery(
+    {
       post_type_slug: ["shop"],
       limit: limit || 9,
       offset: offset || 0,
@@ -117,7 +124,10 @@ type GetTaggedShopsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Tag_Order_By[] | Post_Tag_Order_By>;
-  options?: Omit<UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetTaggedShopsPrefetcher({
@@ -155,7 +165,8 @@ export function useGetTaggedShops({
   orderBy,
   options,
 }: GetTaggedShopsVariables) {
-  const getTaggedShops = useGetTaggedPostsQuery({
+  const getTaggedShops = useGetTaggedPostsQuery(
+    {
       tag_id: tagId,
       post_type_slug: ["shop"],
       limit: limit || 9,
@@ -190,7 +201,14 @@ type GetCategorizedShopsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: Omit<UseQueryOptions<GetCategorizedPostsQuery, unknown, GetCategorizedPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<
+      GetCategorizedPostsQuery,
+      unknown,
+      GetCategorizedPostsQuery
+    >,
+    "queryKey"
+  >;
 };
 
 export function getGetCategorizedShopsPrefetcher({
@@ -228,7 +246,8 @@ export function useGetCategorizedShops({
   orderBy,
   options,
 }: GetCategorizedShopsVariables) {
-  const getCategorizedShops = useGetCategorizedPostsQuery({
+  const getCategorizedShops = useGetCategorizedPostsQuery(
+    {
       category_id: categoryId,
       post_type_slug: ["shop"],
       limit: limit || 9,

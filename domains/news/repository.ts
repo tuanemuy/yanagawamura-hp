@@ -23,7 +23,10 @@ import {
 
 type GetNewsVariables = {
   id: number;
-  options?: Omit<UseQueryOptions<GetPostQuery, unknown, GetPostQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetPostQuery, unknown, GetPostQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetNewsPrefetcher({ id }: GetNewsVariables) {
@@ -52,7 +55,10 @@ type GetNewsArchiveVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: Omit<UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetNewsArchivePrefetcher({
@@ -86,7 +92,8 @@ export function useGetNewsArchive({
   orderBy,
   options,
 }: GetNewsArchiveVariables) {
-  const getNewsArchive = useGetPostsQuery({
+  const getNewsArchive = useGetPostsQuery(
+    {
       post_type_slug: ["news"],
       limit: limit || 9,
       offset: offset || 0,
@@ -117,7 +124,10 @@ type GetTaggedNewsArchiveVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Tag_Order_By[] | Post_Tag_Order_By>;
-  options?: Omit<UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetTaggedNewsArchivePrefetcher({
@@ -155,7 +165,8 @@ export function useGetTaggedNewsArchive({
   orderBy,
   options,
 }: GetTaggedNewsArchiveVariables) {
-  const getTaggedNewsArchive = useGetTaggedPostsQuery({
+  const getTaggedNewsArchive = useGetTaggedPostsQuery(
+    {
       tag_id: tagId,
       post_type_slug: ["news"],
       limit: limit || 9,
@@ -191,7 +202,14 @@ type GetCategorizedNewsArchiveVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: Omit<UseQueryOptions<GetCategorizedPostsQuery, unknown, GetCategorizedPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<
+      GetCategorizedPostsQuery,
+      unknown,
+      GetCategorizedPostsQuery
+    >,
+    "queryKey"
+  >;
 };
 
 export function getGetCategorizedNewsArchivePrefetcher({
@@ -229,7 +247,8 @@ export function useGetCategorizedNewsArchive({
   orderBy,
   options,
 }: GetCategorizedNewsArchiveVariables) {
-  const getCategorizedNewsArchive = useGetCategorizedPostsQuery({
+  const getCategorizedNewsArchive = useGetCategorizedPostsQuery(
+    {
       category_id: categoryId,
       post_type_slug: ["news"],
       limit: limit || 9,

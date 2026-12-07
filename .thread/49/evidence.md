@@ -67,3 +67,19 @@
 - HTTP の確認: 段階 7 との差はチャンク名が変わったことによる HTML の md5 だけ
 - SSG のデータ: 47 経路の `__NEXT_DATA__` の `dehydratedState` を基準と比べ、キー・状態・データとも同じ（`/no-such-page` はどちらも 404）
 - 画面（1280px・47 経路）: 算出スタイルの差は段階 7 と同じもの。スクリーンショットの差は `/news`（物販店の帯）・`/restaurant/25`・トップのスライダーで、取り直した `/news`・`/restaurant/25` は基準と一致した（記録した瞬間による）。クライアントで取得する 2 ページ目（`?page=2` の 12 経路）も基準と同じ。コンソールも基準と同じ
+
+### 9. Next.js 16.5.1・TypeScript 7.0.2・swiper 14.5.0
+
+- 移行ガイド（16）で当たる項目
+  - Node 20.9 以上・TypeScript 5.1 以上: TypeScript を 7.0.2 にした。Next.js 16.5 は TypeScript 7 の型検査を `tsc` の CLI で行うので、TypeScript 7 のまま `next build` が通る
+  - Turbopack が既定: `webpack` の設定は無いので `next build` のまま Turbopack で組む
+  - `middleware` から `proxy` へ: `middleware.ts` を `proxy.ts` にし、関数名を `proxy` にした。proxy は Node.js で動く。この処理が使うのは `atob`・ヘッダー・`NextResponse.rewrite` だけで、Edge だけの API は使っていない
+  - `scroll-behavior`・`next/image`・`next lint`・runtime config・AMP は使っていない
+- TypeScript 7 は `target: es5`・`moduleResolution: node`・`baseUrl` を受け付けない。`tsconfig.json` を `target: ES2017`・`moduleResolution: bundler` にし、`baseUrl` の代わりに、非相対の import が使う 6 つのフォルダ（components・domains・lib・providers・styles・variables）を `paths` に書いた。`next build` は `jsx` を `react-jsx` に書き換える（Next.js 16 の必須の値）。TypeScript 6 から既定になった `noUncheckedSideEffectImports` は、CSS の副作用の import（`ress`・`swiper/css`）を解決できないので `false` にした
+- swiper 8 の型は `moduleResolution: bundler` では解決されないので、この段階で swiper も 14.5.0 にした。モジュールは `swiper/modules` から import する。loop の作りが変わったので adr.md の ADR-004 で埋めた
+- `tsc --noEmit`: 成功。`npm run lint`: error 24 件。`next build`: 成功（Turbopack）
+- HTTP の確認: 段階 8 との差は HTML の md5 だけ。Basic 認証（malformed の 500 も含めて）・`/guide` は基準と同じ
+- SSG のデータ: 47 経路とも基準と同じ
+- 画面（1280px・375px、47 経路）: トップ以外は段階 7 と同じ差だけ。コンソールは 47 経路とも基準と同じ
+- トップのスライダー（1280・1500・1920・375px で、21 秒の自動送り、次へ 4 回・前へ 5 回）: 中央の 1 枚の左右に隣のスライドがあるか、点の数と現在の点、ヘッドラインが画面幅を隙間なく埋めているかを記録し、基準と各時点で一致した
+- トップの算出スタイルで残る差: 前後の矢印（swiper 11 で SVG になった。幅 27px→44px、端からの距離 10px→4px、記号の位置の差は 2px ほど）と、複製の数が違うことによるスライドの並びと `transform`

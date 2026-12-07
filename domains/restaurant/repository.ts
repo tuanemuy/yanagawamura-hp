@@ -23,7 +23,10 @@ import {
 
 type GetRestaurantVariables = {
   id: number;
-  options?: Omit<UseQueryOptions<GetPostQuery, unknown, GetPostQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetPostQuery, unknown, GetPostQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetRestaurantPrefetcher({ id }: GetRestaurantVariables) {
@@ -52,7 +55,10 @@ type GetRestaurantsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: Omit<UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetRestaurantsPrefetcher({
@@ -86,7 +92,8 @@ export function useGetRestaurants({
   orderBy,
   options,
 }: GetRestaurantsVariables) {
-  const getRestaurants = useGetPostsQuery({
+  const getRestaurants = useGetPostsQuery(
+    {
       post_type_slug: ["restaurant"],
       limit: limit || 9,
       offset: offset || 0,
@@ -117,7 +124,10 @@ type GetTaggedRestaurantsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Tag_Order_By[] | Post_Tag_Order_By>;
-  options?: Omit<UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetTaggedRestaurantsPrefetcher({
@@ -155,7 +165,8 @@ export function useGetTaggedRestaurants({
   orderBy,
   options,
 }: GetTaggedRestaurantsVariables) {
-  const getTaggedRestaurants = useGetTaggedPostsQuery({
+  const getTaggedRestaurants = useGetTaggedPostsQuery(
+    {
       tag_id: tagId,
       post_type_slug: ["restaurant"],
       limit: limit || 9,
@@ -191,7 +202,14 @@ type GetCategorizedRestaurantsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: Omit<UseQueryOptions<GetCategorizedPostsQuery, unknown, GetCategorizedPostsQuery>, "queryKey">;
+  options?: Omit<
+    UseQueryOptions<
+      GetCategorizedPostsQuery,
+      unknown,
+      GetCategorizedPostsQuery
+    >,
+    "queryKey"
+  >;
 };
 
 export function getGetCategorizedRestaurantsPrefetcher({
@@ -229,7 +247,8 @@ export function useGetCategorizedRestaurants({
   orderBy,
   options,
 }: GetCategorizedRestaurantsVariables) {
-  const getCategorizedRestaurants = useGetCategorizedPostsQuery({
+  const getCategorizedRestaurants = useGetCategorizedPostsQuery(
+    {
       category_id: categoryId,
       post_type_slug: ["restaurant"],
       limit: limit || 9,

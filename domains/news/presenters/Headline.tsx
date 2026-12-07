@@ -1,6 +1,7 @@
 import { format } from "date-fns";
+import { repeatForLoop } from "lib/util";
 import styled from "styled-components";
-import { Autoplay, FreeMode } from "swiper";
+import { Autoplay, FreeMode } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { colors, screens, sizes } from "variables";
 
@@ -27,9 +28,9 @@ export const Headline = ({ news }: Props) => {
           }}
           modules={[Autoplay, FreeMode]}
         >
-          {news.map((n: News) => {
+          {repeatForLoop(news, 20).map(({ item: n, key }) => {
             return (
-              <SwiperSlide key={n.id}>
+              <SwiperSlide key={key}>
                 <a href={`/news/${n.id}`}>
                   <div className="category">
                     <p>{n.category.name}</p>
