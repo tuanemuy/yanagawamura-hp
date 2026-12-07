@@ -1,0 +1,9 @@
+# 開発ツールチェーンの宣言。ローカル・worktree が同じ版を使う。
+# Biome は devDependencies の @biomejs/biome を使う。
+#
+# mise.lock は lockfile_version 4 で書く。nixpkgs の mise（2026.11.6）は 5 を読めず、
+# 新しい mise は 4 のロックファイルを 4 のまま読み書きする。
+min_version = "2026.11.6"
+
+[tools]
+node = "22.23.5"
