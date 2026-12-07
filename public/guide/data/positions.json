@@ -1,0 +1,299 @@
+{
+ "s01": {
+  "map_x": 71,
+  "map_y": 1223,
+  "photo": "s01.jpg"
+ },
+ "s02": {
+  "map_x": 206,
+  "map_y": 1070,
+  "photo": "s02.jpg"
+ },
+ "s03": {
+  "map_x": 275,
+  "map_y": 1019,
+  "photo": "s03.jpg"
+ },
+ "s04": {
+  "map_x": 263,
+  "map_y": 918,
+  "photo": "s04.jpg"
+ },
+ "s05": {
+  "map_x": 242,
+  "map_y": 723,
+  "photo": "s05.jpg"
+ },
+ "s06": {
+  "map_x": 601,
+  "map_y": 1166,
+  "photo": "s06.jpg"
+ },
+ "s07": {
+  "map_x": 531,
+  "map_y": 1034,
+  "photo": "s07.jpg"
+ },
+ "s08": {
+  "map_x": 610,
+  "map_y": 1025,
+  "photo": "s08.jpg"
+ },
+ "s09": {
+  "map_x": 795,
+  "map_y": 917,
+  "photo": "s09.jpg"
+ },
+ "s10": {
+  "map_x": 619,
+  "map_y": 480,
+  "photo": "s10.jpg"
+ },
+ "s11": {
+  "map_x": 713,
+  "map_y": 469,
+  "photo": "s11.jpg"
+ },
+ "s12": {
+  "map_x": 1028,
+  "map_y": 1319,
+  "photo": "s12.jpg"
+ },
+ "s13": {
+  "map_x": 1016,
+  "map_y": 1204,
+  "photo": "s13.jpg"
+ },
+ "s14": {
+  "map_x": 1091,
+  "map_y": 1310,
+  "photo": "s14.jpg"
+ },
+ "s15": {
+  "map_x": 1159,
+  "map_y": 1302,
+  "photo": "s15.jpg"
+ },
+ "s16": {
+  "map_x": 1129,
+  "map_y": 1080,
+  "photo": "s16.jpg"
+ },
+ "s17": {
+  "map_x": 944,
+  "map_y": 987,
+  "photo": "s17.jpg"
+ },
+ "s18": {
+  "map_x": 1018,
+  "map_y": 979,
+  "photo": "s18.jpg"
+ },
+ "s19": {
+  "map_x": 1095,
+  "map_y": 970,
+  "photo": "s19.jpg"
+ },
+ "s20": {
+  "map_x": 1070,
+  "map_y": 793,
+  "photo": "s20.jpg"
+ },
+ "s21": {
+  "map_x": 1250,
+  "map_y": 1363,
+  "photo": "s21.jpg"
+ },
+ "s22": {
+  "map_x": 1495,
+  "map_y": 1106,
+  "photo": "s22.jpg"
+ },
+ "s23": {
+  "map_x": 1553,
+  "map_y": 1106,
+  "photo": "s23.jpg",
+  "note": "地図に23の提灯なし。住所が22（美熊野 鉄板ステーキ）と同じ「柳川町70 ホテルグランビュー4F」なので、22の提灯の右隣に置いた。"
+ },
+ "s24": {
+  "map_x": null,
+  "map_y": null,
+  "photo": "s24.jpg",
+  "note": "カードは23（シン和食と重複）。地図に23はなく24がある。24が温々かは確認できないため未配置。"
+ },
+ "s25": {
+  "map_x": 1241,
+  "map_y": 630,
+  "photo": "s25.jpg"
+ },
+ "s26": {
+  "map_x": 1168,
+  "map_y": 619,
+  "photo": "s26.jpg"
+ },
+ "s27": {
+  "map_x": 1565,
+  "map_y": 809,
+  "photo": "s27.jpg"
+ },
+ "s28": {
+  "map_x": 1679,
+  "map_y": 729,
+  "photo": "s28.jpg"
+ },
+ "s29": {
+  "map_x": 1632,
+  "map_y": 612,
+  "photo": "s29.jpg"
+ },
+ "s30": {
+  "map_x": 1426,
+  "map_y": 395,
+  "photo": "s30.jpg"
+ },
+ "s31": {
+  "map_x": 1627,
+  "map_y": 372,
+  "photo": "s31.jpg"
+ },
+ "s32": {
+  "map_x": 2231,
+  "map_y": 1189,
+  "photo": "s32.jpg",
+  "note": "地図の32の提灯。lalu（s33）と同じ住所（柳川町7-3）なので並べて置いた。"
+ },
+ "s33": {
+  "map_x": 2289,
+  "map_y": 1189,
+  "photo": "s33.jpg",
+  "note": "カード番号32（TABLOと重複）。地図に33はない。TABLOと同じ住所（柳川町7-3）なので32の提灯に並べて置いた。"
+ },
+ "s34": {
+  "map_x": 1970,
+  "map_y": 1012,
+  "photo": "s34.jpg"
+ },
+ "s35": {
+  "map_x": 2225,
+  "map_y": 980,
+  "photo": "s35.jpg"
+ },
+ "s36": {
+  "map_x": 1832,
+  "map_y": 887,
+  "photo": "s36.jpg"
+ },
+ "s37": {
+  "map_x": 1807,
+  "map_y": 785,
+  "photo": "s37.jpg"
+ },
+ "s38": {
+  "map_x": 2077,
+  "map_y": 860,
+  "photo": "s38.jpg"
+ },
+ "s39": {
+  "map_x": 2006,
+  "map_y": 775,
+  "photo": "s39.jpg"
+ },
+ "s40": {
+  "map_x": 2088,
+  "map_y": 697,
+  "photo": "s40.jpg"
+ },
+ "s41": {
+  "map_x": 2060,
+  "map_y": 455,
+  "photo": "s41.jpg"
+ },
+ "s42": {
+  "map_x": 1944,
+  "map_y": 337,
+  "photo": "s42.jpg"
+ },
+ "s43": {
+  "map_x": 2016,
+  "map_y": 329,
+  "photo": "s43.jpg"
+ },
+ "s44": {
+  "map_x": 2087,
+  "map_y": 321,
+  "photo": "s44.jpg"
+ },
+ "s45": {
+  "map_x": 2267,
+  "map_y": 432,
+  "photo": "s45.jpg"
+ },
+ "s46": {
+  "map_x": 2481,
+  "map_y": 408,
+  "photo": "s46.jpg"
+ },
+ "s47": {
+  "map_x": 2229,
+  "map_y": 305,
+  "photo": "s47.jpg"
+ },
+ "s48": {
+  "map_x": 2300,
+  "map_y": 297,
+  "photo": "s48.jpg"
+ },
+ "s49": {
+  "map_x": 2462,
+  "map_y": 281,
+  "photo": "s49.jpg"
+ },
+ "s50": {
+  "map_x": 1752,
+  "map_y": 198,
+  "photo": "s50.jpg"
+ },
+ "s51": {
+  "map_x": 1828,
+  "map_y": 188,
+  "photo": "s51.jpg"
+ },
+ "s52": {
+  "map_x": 2617,
+  "map_y": 392,
+  "photo": "s52.jpg"
+ },
+ "s53": {
+  "map_x": 2823,
+  "map_y": 475,
+  "photo": "s53.jpg"
+ },
+ "s54": {
+  "map_x": 2730,
+  "map_y": 249,
+  "photo": "s54.jpg"
+ },
+ "s55": {
+  "map_x": 2806,
+  "map_y": 240,
+  "photo": "s55.jpg"
+ },
+ "s56": {
+  "map_x": 2930,
+  "map_y": 224,
+  "photo": "s56.jpg"
+ },
+ "_meta": {
+  "image": "img/map.jpg",
+  "width": 3000,
+  "height": 1429,
+  "note": "座標は img/map.jpg（3000x1429）のピクセル。提灯の中心。",
+  "unassigned_lanterns": {
+   "24": {
+    "map_x": 1183,
+    "map_y": 759,
+    "note": "地図の24。対応するカードなし（温々の可能性があるが未確認）"
+   }
+  }
+ }
+}

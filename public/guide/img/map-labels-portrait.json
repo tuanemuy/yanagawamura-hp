@@ -1,0 +1,62 @@
+[
+ {
+  "key": "street.chuo",
+  "x": 963,
+  "y": 1508,
+  "rotate": 83.6
+ },
+ {
+  "key": "street.yanagi",
+  "x": 439,
+  "y": 1718,
+  "rotate": 83.6
+ },
+ {
+  "key": "lm.hotel",
+  "x": 243,
+  "y": 1415,
+  "rotate": 0
+ },
+ {
+  "key": "lm.gyokudenji",
+  "x": 603,
+  "y": 2425,
+  "rotate": 0
+ },
+ {
+  "key": "lm.denkikan",
+  "x": 787,
+  "y": 1887,
+  "rotate": 0
+ },
+ {
+  "key": "lm.hattori",
+  "x": 783,
+  "y": 972,
+  "rotate": 0
+ },
+ {
+  "key": "lm.wakka",
+  "x": 1065,
+  "y": 1857,
+  "rotate": 0
+ },
+ {
+  "key": "lm.kuromatsu",
+  "x": 89,
+  "y": 2088,
+  "rotate": 0
+ },
+ {
+  "key": "lm.2ndbox",
+  "x": 317,
+  "y": 1106,
+  "rotate": 0
+ },
+ {
+  "key": "lm.park",
+  "x": 299,
+  "y": 2655,
+  "rotate": 0
+ }
+]
