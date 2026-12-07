@@ -2,10 +2,9 @@ import { MiniLink } from "components/button";
 import { Panel } from "components/container";
 import { Footer, Header, Main } from "components/layout";
 import { PageTitle } from "components/title";
+import { Columns, Page, PlainText, Stacked } from "components/unflexible";
 import { url } from "lib/util";
 import type { NextPage } from "next";
-import { Columns, PlainText, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors, fonts } from "variables";
 
 const ContactThanksPage: NextPage = () => {
@@ -23,7 +22,7 @@ const ContactThanksPage: NextPage = () => {
       <Main color={colors.background} avoidHeader>
         <PageTitle title="お問い合わせ完了" />
 
-        <Stacked paddingSize="narrow" wrap isSection>
+        <Stacked paddingSize="narrow" wrap>
           <Panel>
             <Stacked paddingPos="none">
               <PlainText

@@ -3,11 +3,12 @@ import {
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
+import { UnflexibleProvider } from "components/unflexible";
 import type { AppProps } from "next/app";
 import Head from "next/head";
 import { StoreProvider } from "providers";
 import { useEffect, useState } from "react";
-import { UnflexibleProvider } from "unflexible-ui-core";
+import "ress";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -24,12 +25,6 @@ const config = {
       normal: "150px",
       narrow: "90px",
       thin: "45px",
-    },
-    gap: {
-      wide: "3rem",
-      normal: "1.5rem",
-      narrow: ".75rem",
-      thin: ".5rem",
     },
   },
   plainText: {

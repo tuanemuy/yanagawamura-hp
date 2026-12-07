@@ -3,16 +3,14 @@ import { Form, Panel } from "components/container";
 import { Footer, Header, Main } from "components/layout";
 import { Loader, Message } from "components/popup";
 import { PageTitle } from "components/title";
+import { Page, Stacked } from "components/unflexible";
 import { App } from "domains/ui";
 import { url } from "lib/util";
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import { StoreContext } from "providers";
-
 import { useContext } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
-import { Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors } from "variables";
 
 type FormFields = {
@@ -75,7 +73,7 @@ const ContactPage: NextPage = () => {
         <Main color={colors.background} avoidHeader>
           <PageTitle title="お問い合わせ" />
 
-          <Stacked paddingSize="narrow" wrap isSection>
+          <Stacked paddingSize="narrow" wrap>
             <Panel>
               <Form>
                 <form onSubmit={form.handleSubmit(submit)}>

@@ -3,6 +3,7 @@ import { ListWithTitle, Panel } from "components/container";
 import { Villager } from "components/cta";
 import { Footer, Header, Main } from "components/layout";
 import { PageTitle } from "components/title";
+import { Columns, Page, PlainText, Stacked } from "components/unflexible";
 import { getGetEventPrefetcher, Single, useGetEvent } from "domains/event";
 import {
   getGetRestaurantsPrefetcher,
@@ -20,8 +21,6 @@ import { extractFile } from "lib/cms";
 import { Order_By } from "lib/graphql";
 import { extractDescription, url } from "lib/util";
 import type { NextPage } from "next";
-import { Columns, PlainText, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors } from "variables";
 
 export async function getStaticPaths() {
@@ -129,7 +128,7 @@ const EventSinglePage: NextPage<Props> = ({ id }) => {
       <Main color={colors.background} avoidHeader>
         <PageTitle title="イベント" />
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <Columns justify="center">
             <Panel className="inview inview__scale0910 inview__delay1">
               {event && <Single event={event} />}
@@ -143,7 +142,7 @@ const EventSinglePage: NextPage<Props> = ({ id }) => {
           </Columns>
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <ListWithTitle
             title="飲食店"
             subtitle="笑顔でお待ちしております！"
@@ -154,7 +153,7 @@ const EventSinglePage: NextPage<Props> = ({ id }) => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="物販・サービス店"
             subtitle="ここでしか出会えないもの。"
@@ -164,7 +163,7 @@ const EventSinglePage: NextPage<Props> = ({ id }) => {
           />
         </Stacked>
 
-        <Stacked wrap isSection>
+        <Stacked wrap>
           <Villager />
         </Stacked>
       </Main>

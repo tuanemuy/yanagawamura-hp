@@ -3,6 +3,7 @@ import { ListWithTitle, Panel, PlainText } from "components/container";
 import { Villager } from "components/cta";
 import { Footer, Header, Main } from "components/layout";
 import { PageTitle } from "components/title";
+import { Columns, Page, Stacked } from "components/unflexible";
 import {
   type Event,
   Link as EventLink,
@@ -24,8 +25,6 @@ import {
 import { Order_By } from "lib/graphql";
 import { url } from "lib/util";
 import type { NextPage } from "next";
-import { Columns, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors } from "variables";
 
 export async function getStaticProps() {
@@ -118,7 +117,7 @@ const RestaurantArchivePage: NextPage<Props> = ({ tagId }) => {
       <Main color={colors.background} avoidHeader>
         <PageTitle title="村長選挙参加店舗" />
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <Panel>
             <Stacked paddingPos="none">
               <PlainText>
@@ -181,7 +180,7 @@ const RestaurantArchivePage: NextPage<Props> = ({ tagId }) => {
           </Panel>
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="イベント"
             subtitle="一緒に盛り上がろう！"
@@ -190,7 +189,7 @@ const RestaurantArchivePage: NextPage<Props> = ({ tagId }) => {
           />
         </Stacked>
 
-        <Stacked wrap isSection>
+        <Stacked wrap>
           <Villager />
         </Stacked>
       </Main>

@@ -5,6 +5,7 @@ import { Villager } from "components/cta";
 import { Footer, Header, Main } from "components/layout";
 import { SimplePagination } from "components/pagination";
 import { PageTitle } from "components/title";
+import { Columns, Page, PlainText, Stacked } from "components/unflexible";
 import {
   type Event,
   Link as EventLink,
@@ -33,8 +34,6 @@ import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import { StoreContext } from "providers";
 import { useContext, useEffect } from "react";
-import { Columns, PlainText, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors } from "variables";
 
 export async function getStaticPaths() {
@@ -210,7 +209,7 @@ const TaggedRestaurantsPage: NextPage<Props> = ({ id, tagName, limit }) => {
       <Main color={colors.background} avoidHeader>
         <PageTitle title={`#${tagName} の飲食店`} />
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <Panel>
             <Columns repeatXL={3} repeatM={2} repeatS={1} gap="wide">
               {(pageNumber === 1
@@ -241,7 +240,7 @@ const TaggedRestaurantsPage: NextPage<Props> = ({ id, tagName, limit }) => {
           </Panel>
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="thin" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="thin" wrap>
           <Panel>
             <Stacked paddingPos="none">
               <PlainText>
@@ -265,7 +264,7 @@ const TaggedRestaurantsPage: NextPage<Props> = ({ id, tagName, limit }) => {
           </Panel>
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <ListWithTitle
             title="物販・サービス店"
             subtitle="ここでしか出会えないもの。"
@@ -274,7 +273,7 @@ const TaggedRestaurantsPage: NextPage<Props> = ({ id, tagName, limit }) => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="イベント"
             subtitle="笑顔でお待ちしております！"
@@ -284,7 +283,7 @@ const TaggedRestaurantsPage: NextPage<Props> = ({ id, tagName, limit }) => {
           />
         </Stacked>
 
-        <Stacked wrap isSection>
+        <Stacked wrap>
           <Villager />
         </Stacked>
       </Main>

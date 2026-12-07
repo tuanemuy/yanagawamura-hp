@@ -6,6 +6,13 @@ import { Footer, Header, Main } from "components/layout";
 import { SimplePagination } from "components/pagination";
 import { PageTitle } from "components/title";
 import {
+  Block,
+  Columns,
+  Page,
+  PlainText,
+  Stacked,
+} from "components/unflexible";
+import {
   type Event,
   Link as EventLink,
   getGetEventsPrefetcher,
@@ -39,8 +46,6 @@ import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import { StoreContext } from "providers";
 import { useContext, useEffect } from "react";
-import { Block, Columns, PlainText, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors } from "variables";
 
 export async function getStaticPaths() {
@@ -244,7 +249,7 @@ const CategorizedNewsArchivePage: NextPage<Props> = ({
       <Main color={colors.background} avoidHeader>
         <PageTitle title={`${categoryName} のニュース`} />
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <Columns justify="center">
             <Block widthXL="100%" maxWidth="900px">
               <Panel>
@@ -278,7 +283,7 @@ const CategorizedNewsArchivePage: NextPage<Props> = ({
           </Columns>
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="thin" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="thin" wrap>
           <Panel>
             <Stacked paddingPos="none">
               <PlainText>
@@ -306,7 +311,7 @@ const CategorizedNewsArchivePage: NextPage<Props> = ({
           </Panel>
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <ListWithTitle
             title="飲食店"
             subtitle="笑顔でお待ちしております！"
@@ -317,7 +322,7 @@ const CategorizedNewsArchivePage: NextPage<Props> = ({
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="物販・サービス店"
             subtitle="ここでしか出会えないもの。"
@@ -327,7 +332,7 @@ const CategorizedNewsArchivePage: NextPage<Props> = ({
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="イベント"
             subtitle="一緒に盛り上がろう！"
@@ -336,7 +341,7 @@ const CategorizedNewsArchivePage: NextPage<Props> = ({
           />
         </Stacked>
 
-        <Stacked wrap isSection>
+        <Stacked wrap>
           <Villager />
         </Stacked>
       </Main>
