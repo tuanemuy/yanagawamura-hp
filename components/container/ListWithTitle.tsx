@@ -113,9 +113,11 @@ const Component = styled.div<ComponentProps>`
     position: relative;
     text-align: ${(p) => (p.$reverse ? "right" : "left")};
     ${(p) =>
-      !p.$reverse && `transform: translateX(calc(5rem * 1.3 + ${sizes.gapXL}));`}
+      !p.$reverse &&
+      `transform: translateX(calc(5rem * 1.3 + ${sizes.gapXL}));`}
     ${(p) =>
-      p.$reverse && `transform: translateX(calc(-5rem * 1.3 - ${sizes.gapXL}));`}
+      p.$reverse &&
+      `transform: translateX(calc(-5rem * 1.3 - ${sizes.gapXL}));`}
 
     > p {
       font-size: 2.5rem;

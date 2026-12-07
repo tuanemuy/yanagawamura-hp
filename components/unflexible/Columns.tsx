@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
 import styled from "styled-components";
-import {
-  type Breakpoint,
-  type ColumnsConfig,
-  screen,
-  useConfig,
-} from "./config";
+import { screens } from "variables";
+import { type Breakpoint, type ColumnsConfig, useConfig } from "./config";
 
 const defaultConfig: ColumnsConfig = {
   gap: {
@@ -99,26 +95,26 @@ const Component = styled.div<StyleProps>`
 
   ${(props) => repeatWidth(props, props.$repeatXL, "xl")}
 
-  @media only screen and (max-width: ${screen.l}px) {
+  @media only screen and (max-width: ${screens.l}px) {
     flex-wrap: wrap;
     gap: ${(props) => gap(props, "l")};
   }
 
-  @media only screen and (max-width: ${screen.m}px) {
+  @media only screen and (max-width: ${screens.m}px) {
     flex-wrap: wrap;
     gap: ${(props) => gap(props, "m")};
 
     ${(props) => repeatWidth(props, props.$repeatM, "m")}
   }
 
-  @media only screen and (max-width: ${screen.s}px) {
+  @media only screen and (max-width: ${screens.s}px) {
     flex-wrap: wrap;
     gap: ${(props) => gap(props, "s")};
 
     ${(props) => repeatWidth(props, props.$repeatS, "s")}
   }
 
-  @media only screen and (max-width: ${screen.xs}px) {
+  @media only screen and (max-width: ${screens.xs}px) {
     flex-wrap: wrap;
     gap: ${(props) => gap(props, "xs")};
   }

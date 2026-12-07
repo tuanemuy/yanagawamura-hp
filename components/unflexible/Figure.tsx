@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { screen } from "./config";
+import { screens } from "variables";
 
 type Props = {
   name?: string;
@@ -42,11 +42,11 @@ const Component = styled.figure<{
     vertical-align: middle;
   }
 
-  @media only screen and (max-width: ${screen.m}px) {
+  @media only screen and (max-width: ${screens.m}px) {
     ${(props) => props.$widthM && `width: ${props.$widthM};`};
   }
 
-  @media only screen and (max-width: ${screen.s}px) {
+  @media only screen and (max-width: ${screens.s}px) {
     ${(props) => props.$widthS && `width: ${props.$widthS};`};
   }
 `;

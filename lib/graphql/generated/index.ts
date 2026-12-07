@@ -1,13 +1,12 @@
-import type * as Types from "./schema";
-
 import type { DocumentTypeDecoration } from "@graphql-typed-document-node/core";
 import {
-  useQuery,
-  useInfiniteQuery,
-  type UseQueryOptions,
-  type UseInfiniteQueryOptions,
   type InfiniteData,
+  type UseInfiniteQueryOptions,
+  type UseQueryOptions,
+  useInfiniteQuery,
+  useQuery,
 } from "@tanstack/react-query";
+import type * as Types from "./schema";
 
 function fetcher<TData, TVariables>(
   query: TypedDocumentString<unknown, unknown>,

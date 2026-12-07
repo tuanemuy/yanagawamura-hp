@@ -1,5 +1,5 @@
-// Layout and text primitives ported from unflexible-ui-core 0.2.1 and
-// unflexible-ui-next-page 0.1.0 (MIT, Copyright (c) 2022 Hikaru Otabe).
+// unflexible-ui-core 0.2.1 と unflexible-ui-next-page 0.1.0 から移したレイアウトと文字の部品
+// （MIT, Copyright (c) 2022 Hikaru Otabe）。
 export * from "./Block";
 export * from "./Columns";
 export * from "./Figure";

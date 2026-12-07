@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import styled from "styled-components";
-import { screen, useConfig, type WrapConfig } from "./config";
+import { screens } from "variables";
+import { useConfig, type WrapConfig } from "./config";
 
 const defaultConfig: WrapConfig = {
   widthXL: "1240px",
@@ -24,19 +25,19 @@ const Component = styled.div<{ $config: WrapConfig }>`
   margin: 0 auto;
   width: ${(props) => props.$config.widthXL};
 
-  @media only screen and (max-width: ${screen.l}px) {
+  @media only screen and (max-width: ${screens.l}px) {
     width: ${(props) => props.$config.widthL};
   }
 
-  @media only screen and (max-width: ${screen.m}px) {
+  @media only screen and (max-width: ${screens.m}px) {
     width: ${(props) => props.$config.widthM};
   }
 
-  @media only screen and (max-width: ${screen.s}px) {
+  @media only screen and (max-width: ${screens.s}px) {
     width: ${(props) => props.$config.widthS};
   }
 
-  @media only screen and (max-width: ${screen.xs}px) {
+  @media only screen and (max-width: ${screens.xs}px) {
     width: ${(props) => props.$config.widthXS};
   }
 `;

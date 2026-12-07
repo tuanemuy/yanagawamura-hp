@@ -1,11 +1,7 @@
 import type { ReactNode } from "react";
 import styled from "styled-components";
-import {
-  type Breakpoint,
-  type StackedConfig,
-  screen,
-  useConfig,
-} from "./config";
+import { screens } from "variables";
+import { type Breakpoint, type StackedConfig, useConfig } from "./config";
 import { Wrap } from "./Wrap";
 
 const defaultConfig: StackedConfig = {
@@ -126,22 +122,22 @@ const Component = styled.div<StyleProps>`
     object-position: ${(props) => props.$imagePos};
   }
 
-  @media only screen and (max-width: ${screen.l}px) {
+  @media only screen and (max-width: ${screens.l}px) {
     padding: ${padding("l")}
       0;
   }
 
-  @media only screen and (max-width: ${screen.m}px) {
+  @media only screen and (max-width: ${screens.m}px) {
     padding: ${padding("m")}
       0;
   }
 
-  @media only screen and (max-width: ${screen.s}px) {
+  @media only screen and (max-width: ${screens.s}px) {
     padding: ${padding("s")}
       0;
   }
 
-  @media only screen and (max-width: ${screen.xs}px) {
+  @media only screen and (max-width: ${screens.xs}px) {
     padding: ${padding("xs")}
       0;
   }

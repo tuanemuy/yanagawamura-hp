@@ -1,12 +1,5 @@
 import { createContext, useContext } from "react";
 
-export const screen = {
-  l: 1442,
-  m: 1069,
-  s: 768,
-  xs: 481,
-};
-
 export const color = {
   black: "#222222",
 };
@@ -49,7 +42,7 @@ export type PlainTextConfig = {
     | "LetterSpacing"}`]: string;
 };
 
-// Each section replaces the top-level keys of the defaults it names.
+// 各セクションは、指定したキーだけ既定値を置き換える。
 export type UnflexibleConfig = {
   wrap?: Partial<WrapConfig>;
   stacked?: Partial<StackedConfig>;

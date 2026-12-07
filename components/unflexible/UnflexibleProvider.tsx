@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { createGlobalStyle } from "styled-components";
-import { Config, color, font, screen, type UnflexibleConfig } from "./config";
+import { screens } from "variables";
+import { Config, color, font, type UnflexibleConfig } from "./config";
 
 type Props = {
   config: UnflexibleConfig;
@@ -29,7 +30,7 @@ body {
   line-height: 1.5;
 }
 
-@media only screen and (max-width: ${screen.s}px) {
+@media only screen and (max-width: ${screens.s}px) {
   html, body {
     font-size: 14px;
   }

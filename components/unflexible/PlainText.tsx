@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import styled from "styled-components";
+import { screens } from "variables";
 import {
   type Breakpoint,
   color,
   font,
   type PlainTextConfig,
-  screen,
   type TextLevel,
   useConfig,
 } from "./config";
@@ -99,7 +99,7 @@ type Resolved = {
   size: Record<Breakpoint, string>;
 };
 
-// A size set for a breakpoint falls back to the next wider breakpoint, then to the config.
+// 画面幅ごとの文字の大きさは、指定がなければ一つ広い画面幅の指定を、それもなければ設定の値を使う。
 function resolve(
   level: TextLevel,
   props: Props,
@@ -233,19 +233,19 @@ ${headingStyles}
     margin-bottom: 0;
   }
 
-  @media only screen and (max-width: ${screen.l}px) {
+  @media only screen and (max-width: ${screens.l}px) {
 ${sizesAt("l")}
   }
 
-  @media only screen and (max-width: ${screen.m}px) {
+  @media only screen and (max-width: ${screens.m}px) {
 ${sizesAt("m")}
   }
 
-  @media only screen and (max-width: ${screen.s}px) {
+  @media only screen and (max-width: ${screens.s}px) {
 ${sizesAt("s")}
   }
 
-  @media only screen and (max-width: ${screen.xs}px) {
+  @media only screen and (max-width: ${screens.xs}px) {
 ${sizesAt("xs")}
   }
 `;
