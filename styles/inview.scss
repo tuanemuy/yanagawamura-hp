@@ -1,4 +1,4 @@
-@import "./variables.scss";
+@use "./variables.scss" as *;
 
 $baseDuration: 0.6s;
 $baseDelay: 0.2s;

@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
   // 柳川町飲み歩きガイドマップ（public/guide/ の静的サイト）
   async rewrites() {
     return [

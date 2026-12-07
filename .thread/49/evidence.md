@@ -39,3 +39,11 @@
 - 移行ガイド（14）で当たる項目: Node 18.17 以上（`mise.toml` は 22.23.5）、`next export` の廃止（段階 1 で `scripts.export` を消した）。`@next/font`・`ImageResponse` は使っていない
 - `next build`: 成功
 - HTTP の確認: 基準との差は段階 4 と同じ preconnect の `<link>` だけ
+
+### 6. Next.js 15.5.29
+
+- 移行ガイド（15）で当たる項目: `swcMinify` の廃止（`next.config.js` から消した）。React 19 は App Router の要件で、Pages Router は React 18 のまま動く（React は段階 7 で上げる）。`geo`・`ip`（`NextRequest`）、`@next/font`、`experimental.bundlePagesExternals` は使っていない
+- Sass 1.108（段階 2 で更新）が `@import` を非推奨として警告するので、`styles/global.scss`・`styles/inview.scss` の `@import "./variables.scss"` を `@use "./variables.scss" as *` にした（変数だけのファイルなので結果の CSS は同じ）
+- `next build`: 成功
+- HTTP の確認: Next.js 15 が head の管理を `data-next-head` 属性に変え、`next-head-count` を出さなくなった。これらを除くと、基準との差は、事前生成した HTML が参照する `nomodule` の polyfills チャンクの名前が出力されたファイルと食い違い 404 になる点だけ（Babel で変換している間の問題。段階 7 で確かめる）
+- 段階 5 の確認は Next.js 14 のサーバーに対して行えていた。段階 6 の最初の確認は前の段階のサーバーが残っていて無効だったので、ポートで止めて、返る buildId が `.next/BUILD_ID` と一致することを確かめてからやり直した
