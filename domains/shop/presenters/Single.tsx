@@ -124,7 +124,7 @@ export const Single = ({ shop }: Props) => {
                 <dt>公式サイト</dt>
                 <dd>
                   {shop.website ? (
-                    <a href={shop.website} target="_blank">
+                    <a href={shop.website} target="_blank" rel="noopener">
                       {shop.website}
                     </a>
                   ) : (
