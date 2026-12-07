@@ -33,3 +33,9 @@
 - 移行ガイド（13）で当たる項目: React 18.2 以上（済み）、IE 11 の非対応（browserslist から `ie 11` を外した）、`swcMinify` が既定で有効（設定はそのまま）。`next/link`・`next/image`・`next/font` は使っていない
 - `next build`: 成功（`.babelrc` があるので SWC ではなく Babel で変換）
 - HTTP の確認（47 経路の `<head>`・`/guide`・Basic 認証 4 通り × 7 経路）: 基準との差は、Next.js 13 が `<head>` に足す `<link rel="preconnect" href="/" crossorigin data-next-font>` だけ
+
+### 5. Next.js 14.2.35
+
+- 移行ガイド（14）で当たる項目: Node 18.17 以上（`mise.toml` は 22.23.5）、`next export` の廃止（段階 1 で `scripts.export` を消した）。`@next/font`・`ImageResponse` は使っていない
+- `next build`: 成功
+- HTTP の確認: 基準との差は段階 4 と同じ preconnect の `<link>` だけ
