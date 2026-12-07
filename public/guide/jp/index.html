@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- 自動生成（site/app.html から node tools/make_lang_pages.mjs で作成）。直接は直さない。 -->
+<html lang="ja" data-lang="ja" data-entry="public">
+<head>
+<meta charset="utf-8">
+<base href="/guide/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#3b2416">
+<!-- 店舗情報の確認が終わるまで検索に載せない。公開OKになったらこの行と _headers を消す。 -->
+<meta name="robots" content="noindex, nofollow">
+<title>柳川村一夜村民｜高崎・柳川町の居酒屋マップ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+<!--
+  アクセス解析：まだ入れていません。
+  入れるときはここ（</head> の直前）に Cloudflare Web Analytics などのタグを置き、
+  sw.js の PRECACHE には含めないでください。
+-->
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="nav.home"></a>
+
+<main id="main">
+  <!-- トップ -->
+  <section id="view-home" class="view" hidden></section>
+  <!-- 全体マップ -->
+  <section id="view-map" class="view view-map" hidden>
+    <h1 class="sr-only" data-i18n="map.title"></h1>
+    <div id="map" class="map"></div>
+    <div id="sheet" class="sheet" hidden></div>
+  </section>
+  <!-- 料理写真の一覧 -->
+  <section id="view-food" class="view" hidden></section>
+  <!-- 店舗詳細 -->
+  <section id="view-shop" class="view" hidden></section>
+  <!-- お願いカード -->
+  <section id="view-card" class="view view-card" hidden></section>
+  <!-- 帰る -->
+  <section id="view-back" class="view" hidden></section>
+</main>
+
+<!-- ジャンルの絞り込み（地図と料理一覧で共通） -->
+<div id="chips" class="chips" role="group" hidden></div>
+
+<nav class="tabbar" aria-label="menu">
+  <a href="#/map" data-tab="map"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 2.2 6 2v11.6l-6-2V6.2Z"/></svg></span><span data-i18n="nav.map"></span></a>
+  <a href="#/food" data-tab="food"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0Zm3-7c1 1 1 2 0 3s-1 2 0 3M12 3c1 1 1 2 0 3s-1 2 0 3m5-6c1 1 1 2 0 3s-1 2 0 3" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M4 11h16a8 8 0 0 1-16 0Z"/></svg></span><span data-i18n="nav.food"></span></a>
+  <a href="#/card" data-tab="card"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Zm4 4v2h8V9H8Z"/></svg></span><span data-i18n="nav.card"></span></a>
+  <a href="#/back" data-tab="back"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3v-9Z"/></svg></span><span data-i18n="nav.back"></span></a>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

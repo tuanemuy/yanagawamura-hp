@@ -1,0 +1,51 @@
+{
+  "_comment": "店員さん・タクシー運転手さんに見せる日本語。{n} は数字に置き換わります。",
+
+  "home.copy": "会いたいから、飲みに行く",
+  "home.credit": "ヤナガワ村役場「ヤナガワ村 飲み歩きマップ」",
+
+  "card.enter": "{n}人です。\n入れますか？",
+  "card.first": "初めて来ました。\n日本語は少しだけです。",
+  "card.first2": "ゆっくり話して\nいただけますか？",
+  "card.rec": "おすすめを\nください。",
+  "card.this": "この写真の料理は\nありますか？",
+  "card.allergy": "{items}が\n食べられません。",
+  "card.allergy.empty": "食べられないものが\nあります。",
+  "card.drink": "{item}を\n{n}つください。",
+  "card.pay": "お会計\nお願いします。",
+  "card.paycard": "カードは\n使えますか？",
+  "card.split": "別々に\n払えますか？",
+  "card.thanks": "ごちそうさまでした。\nおいしかったです！",
+  "card.again": "また来ます！",
+
+  "allergy.raw": "生もの",
+  "allergy.shrimp": "えび",
+  "allergy.crab": "かに",
+  "allergy.shellfish": "貝",
+  "allergy.squid": "いか・たこ",
+  "allergy.beef": "牛肉",
+  "allergy.pork": "豚肉",
+  "allergy.chicken": "鶏肉",
+  "allergy.egg": "卵",
+  "allergy.dairy": "乳製品",
+  "allergy.soba": "そば",
+  "allergy.peanut": "ピーナッツ",
+  "allergy.wasabi": "わさび",
+  "allergy.sep": "・",
+
+  "drink.beer": "生ビール",
+  "drink.highball": "ハイボール",
+  "drink.lemonsour": "レモンサワー",
+  "drink.sake": "おすすめの日本酒",
+  "drink.oolong": "ウーロン茶",
+  "drink.water": "お水",
+
+  "back.taxi": "ここまでお願いします。",
+  "hotel.name": "ホテルグランビュー高崎",
+  "hotel.postal": "〒370-0815",
+  "hotel.address": "群馬県高崎市柳川町70",
+  "hotel.tel": "027-322-1111",
+  "hotel.source": "https://hotel-grandview.com/",
+
+  "manners.call": "すみません！"
+}
