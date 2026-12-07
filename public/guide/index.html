@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- 入口：言語を選ぶページ。ガイドマップ本体は jp/ zh/ en/（site/app.html から自動生成） -->
+<html lang="ja" data-entry="public">
+<head>
+<meta charset="utf-8">
+<base href="/guide/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#2a1730">
+<!-- 店舗情報の確認が終わるまで検索に載せない。公開OKになったらこの行を消す。 -->
+<meta name="robots" content="noindex, nofollow">
+<title>飲み歩きマップ｜居酒屋地圖｜Izakaya Map — 高崎・柳川町 Takasaki Yanagawa</title>
+<meta name="description" content="高崎・柳川町の飲み歩きマップ／高崎柳川町居酒屋地圖／Izakaya map of Yanagawa-machi, Takasaki">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="select-page">
+<main class="select">
+  <div class="hero select-hero">
+    <img class="hero-img" src="img/hero.svg" alt="" width="750" height="640">
+    <div class="hero-text">
+      <!-- 3つの言語を同じ大きさ・同じ扱いで並べる（どれかを主にしない） -->
+      <h1 class="select-titles">
+        <span lang="ja">高崎・柳川町 飲み歩きマップ</span>
+        <span lang="zh-Hant-TW">高崎柳川町 居酒屋地圖</span>
+        <span lang="en">Takasaki Yanagawa Izakaya Map</span>
+      </h1>
+    </div>
+  </div>
+
+  <div class="select-body">
+    <h2 class="select-q">
+      <span lang="ja">ことばを選んでください</span>
+      <span lang="zh-Hant-TW">請選擇語言</span>
+      <span lang="en">Choose your language</span>
+    </h2>
+    <nav class="lang-list" aria-label="Language / 語言 / 言語">
+      <a class="lang-btn" href="jp/" data-code="ja" hreflang="ja" lang="ja">
+        <span class="lang-lantern" aria-hidden="true">あ</span>
+        <span class="lang-text"><span class="lang-name">日本語</span><span class="lang-sub">地図をひらく</span></span>
+        <span class="lang-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="lang-btn" href="zh/" data-code="zh" hreflang="zh-Hant-TW" lang="zh-Hant-TW">
+        <span class="lang-lantern" aria-hidden="true">中</span>
+        <span class="lang-text"><span class="lang-name">繁體中文</span><span class="lang-sub">打開地圖</span></span>
+        <span class="lang-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="lang-btn" href="en/" data-code="en" hreflang="en" lang="en">
+        <span class="lang-lantern" aria-hidden="true">A</span>
+        <span class="lang-text"><span class="lang-name">English</span><span class="lang-sub">Open the map</span></span>
+        <span class="lang-arrow" aria-hidden="true">›</span>
+      </a>
+    </nav>
+    <p class="select-later">
+      <span lang="ja">あとから地図の右上で切り替えられます</span>
+      <span lang="zh-Hant-TW">之後也可以在地圖右上角切換</span>
+      <span lang="en">You can switch later at the top right of the map.</span>
+    </p>
+    <p class="select-credit" lang="ja">ヤナガワ村役場「ヤナガワ村 飲み歩きマップ」</p>
+  </div>
+</main>
+<script src="js/select.js"></script>
+</body>
+</html>
