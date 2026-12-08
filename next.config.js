@@ -7,6 +7,7 @@ const nextConfig = {
     styledComponents: true,
   },
   experimental: {
+    // agentRules と同じく、AGENTS.md に更新の指示を書かせない（ADR-006）
     agentUpgrade: false,
   },
   // 柳川町飲み歩きガイドマップ（public/guide/ の静的サイト）
