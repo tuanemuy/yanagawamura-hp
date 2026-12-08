@@ -113,3 +113,13 @@
   - SMTP が止まっている: mutation は届き、同じポップアップが出る
 - ニュースの日付（date-fns 4）: 一覧・ヘッドライン・詳細の表示が基準と同じ（スクリーンショットと算出スタイル）
 - Vercel: PR の HEAD のプレビューのデプロイは成功（GitHub のデプロイの状態）。プレビューの URL はこの環境のプロキシが通さないので、ページは開いていない
+
+## 読みの指摘を直したあとの確認（b1d478d 以降）
+
+- `tsc --noEmit`・`next build`: 成功。`next build` の警告は直し前と同じ 5 件（ページのデータの大きさ。変更前も同じ 5 件）
+- `biome lint`: error 24 件。ファイルと規則の組が変更前（Biome 2.1.3）と同じ
+- `styles/*.scss` を Biome で整えたあとも、コンパイル後の CSS はバイト単位で同じ
+- 47 経路の SSR の styled-components のスタイル: クラス名と順番を除き、直し前のビルドと同じ（ブレークポイントを `variables` の `screens` に替え、import の並びが変わったため）
+- 1280・375px の算出スタイル・スクリーンショット・コンソール: 直し前の最終の確認と比べ、差は記録した瞬間による差（スライダーの位置、Wrap の左右の margin。撮り直すと基準との差が逆向きにも出た）だけ
+- HTTP（47 経路の `<head>`、Basic 認証、`/guide`）: 直し前と比べ、ビルドごとに変わる HTML の md5 だけが違う
+- `next dev`: リポジトリのファイルを写した git リポジトリで起動すると、`agentRules: false`・`experimental.agentUpgrade: false` では作業ツリーが変わらず、その設定が無いと `AGENTS.md` が作られた（ADR-006）
