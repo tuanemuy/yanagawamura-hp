@@ -6,6 +6,14 @@ import { Villager } from "components/cta";
 import { Footer, Header, Main } from "components/layout";
 import { PageTitle } from "components/title";
 import {
+  Block,
+  Columns,
+  Figure,
+  Page,
+  PlainText,
+  Stacked,
+} from "components/unflexible";
+import {
   type Event,
   Link as EventLink,
   getGetEventsPrefetcher,
@@ -26,8 +34,6 @@ import {
 import { Order_By } from "lib/graphql";
 import { url } from "lib/util";
 import type { NextPage } from "next";
-import { Block, Columns, Figure, PlainText, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors, fonts } from "variables";
 
 export async function getStaticProps() {
@@ -40,10 +46,10 @@ export async function getStaticProps() {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getRestaurantsPrefetcher.key,
-      getRestaurantsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getRestaurantsPrefetcher.key,
+      queryFn: getRestaurantsPrefetcher.fetcher,
+    }),
   );
 
   const getShopsPrefetcher = getGetShopsPrefetcher({
@@ -52,10 +58,10 @@ export async function getStaticProps() {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getShopsPrefetcher.key,
-      getShopsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getShopsPrefetcher.key,
+      queryFn: getShopsPrefetcher.fetcher,
+    }),
   );
 
   const getEventsPrefetcher = getGetEventsPrefetcher({
@@ -64,10 +70,10 @@ export async function getStaticProps() {
     orderBy: { created_at: Order_By.Desc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getEventsPrefetcher.key,
-      getEventsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getEventsPrefetcher.key,
+      queryFn: getEventsPrefetcher.fetcher,
+    }),
   );
 
   await Promise.all(prefetches);
@@ -113,11 +119,11 @@ const AboutPage: NextPage = () => {
       <Main color={colors.background} avoidHeader>
         <PageTitle title="ヤナガワ村とは" />
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <Concept />
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <ConceptDetails
             title="個性あふれる<br/>街のお店"
             description="お得さや目新しさを求めて比較的若い世代が飲みに出る駅周辺エリアとは異なり、このエリアには、チェーン店はほとんどありません。その代わりに様々な個性溢れる店舗が立ち並び、「誰々さんのお店に飲みに行く」というように「人」を動機に飲みに出かけられるお店が多いのが、ヤナガワ村の特徴です。"
@@ -130,7 +136,7 @@ const AboutPage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <ConceptDetails
             title="人とつながる<br/>飲み屋街"
             description="定住人口は少ないですし、交流人口においても駅周辺には到底敵いません。しかし、このエリアは高崎市で最も「関係人口」が多い地域だと言う事ができると思うのです。頻繁にこのエリアに飲みに出かける人の事を、冗談まじりに「ヤナガワ村長」と表現する事がその象徴でもあります。ヤナガワ村長やヤナガワ村民が市内外に溢れているという事が、このエリアが持つ何よりの財産です。"
@@ -142,7 +148,7 @@ const AboutPage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <ConceptDetails
             title="昔ながらの雰囲気に<br/>身を委ねる"
             description="昔ながらのディープで笑顔あふれるその雰囲気に、あなたも身を委ねてみませんか？<br/>飲み屋が好きな方に限らず、多くの方に楽しんでいただきたいとの思いから、ヤナガワ村では多くのイベントを開催しています。食べ歩きや音楽ステージ、スケートボード、縁日など様々な企画があり、お子さまから大人までお楽しみいただけます。昭和の香りが漂うこの街にぜひお越しください。"
@@ -155,7 +161,7 @@ const AboutPage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <ListWithTitle
             title="飲食店"
             subtitle="笑顔でお待ちしております！"
@@ -167,7 +173,7 @@ const AboutPage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="物販・サービス店"
             subtitle="ここでしか出会えないもの。"
@@ -176,7 +182,7 @@ const AboutPage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="イベント"
             subtitle="一緒に盛り上がろう！"
@@ -186,11 +192,11 @@ const AboutPage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked wrap isSection>
+        <Stacked wrap>
           <Villager />
         </Stacked>
 
-        <Stacked wrap isSection color={colors.deepBlack}>
+        <Stacked wrap color={colors.deepBlack}>
           <Stacked paddingPos="none">
             <PlainText
               h2SizeXL="3.25rem"
@@ -199,7 +205,7 @@ const AboutPage: NextPage = () => {
               h2Family={fonts.heading}
               h2Color={colors.white}
               h2Align="center"
-              h2Weight={400}
+              h2Weight="400"
               h3Color={colors.white}
               h3Align="center"
               h3Weight="400"

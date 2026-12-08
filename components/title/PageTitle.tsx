@@ -1,6 +1,6 @@
+import { PlainText, Stacked } from "components/unflexible";
 import { url } from "lib/util";
 import styled from "styled-components";
-import { PlainText, Stacked } from "unflexible-ui-core";
 import { colors, screens } from "variables";
 
 type Props = {

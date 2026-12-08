@@ -4,6 +4,13 @@ import { Villager } from "components/cta";
 import { Footer, Header, Main } from "components/layout";
 import { PageTitle } from "components/title";
 import {
+  Block,
+  Columns,
+  Page,
+  PlainText,
+  Stacked,
+} from "components/unflexible";
+import {
   type Event,
   Link as EventLink,
   getGetEventsPrefetcher,
@@ -25,8 +32,6 @@ import {
 import { Order_By } from "lib/graphql";
 import { extractDescription, url } from "lib/util";
 import type { NextPage } from "next";
-import { Block, Columns, PlainText, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors } from "variables";
 
 export async function getStaticPaths() {
@@ -55,7 +60,10 @@ export async function getStaticProps({ params }: any) {
 
   const getNewsPrefetcher = getGetNewsPrefetcher({ id });
   prefetches.push(
-    queryClient.prefetchQuery(getNewsPrefetcher.key, getNewsPrefetcher.fetcher),
+    queryClient.prefetchQuery({
+      queryKey: getNewsPrefetcher.key,
+      queryFn: getNewsPrefetcher.fetcher,
+    }),
   );
 
   const getRestaurantsPrefetcher = getGetRestaurantsPrefetcher({
@@ -64,10 +72,10 @@ export async function getStaticProps({ params }: any) {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getRestaurantsPrefetcher.key,
-      getRestaurantsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getRestaurantsPrefetcher.key,
+      queryFn: getRestaurantsPrefetcher.fetcher,
+    }),
   );
 
   const getShopsPrefetcher = getGetShopsPrefetcher({
@@ -76,10 +84,10 @@ export async function getStaticProps({ params }: any) {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getShopsPrefetcher.key,
-      getShopsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getShopsPrefetcher.key,
+      queryFn: getShopsPrefetcher.fetcher,
+    }),
   );
 
   const getEventsPrefetcher = getGetEventsPrefetcher({
@@ -88,10 +96,10 @@ export async function getStaticProps({ params }: any) {
     orderBy: { created_at: Order_By.Desc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getEventsPrefetcher.key,
-      getEventsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getEventsPrefetcher.key,
+      queryFn: getEventsPrefetcher.fetcher,
+    }),
   );
 
   await Promise.all(prefetches);
@@ -150,7 +158,7 @@ const NewsSinglePage: NextPage<Props> = ({ id }) => {
       <Main color={colors.background} avoidHeader>
         <PageTitle title="ニュース" />
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <Columns justify="center">
             <Block widthXL="100%" maxWidth="900px">
               <Panel className="inview inview__scale0910 inview__delay1">
@@ -166,7 +174,7 @@ const NewsSinglePage: NextPage<Props> = ({ id }) => {
           </Columns>
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <ListWithTitle
             title="飲食店"
             subtitle="笑顔でお待ちしております！"
@@ -178,7 +186,7 @@ const NewsSinglePage: NextPage<Props> = ({ id }) => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="物販・サービス店"
             subtitle="ここでしか出会えないもの。"
@@ -187,7 +195,7 @@ const NewsSinglePage: NextPage<Props> = ({ id }) => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="イベント"
             subtitle="一緒に盛り上がろう！"
@@ -197,7 +205,7 @@ const NewsSinglePage: NextPage<Props> = ({ id }) => {
           />
         </Stacked>
 
-        <Stacked wrap isSection>
+        <Stacked wrap>
           <Villager />
         </Stacked>
       </Main>

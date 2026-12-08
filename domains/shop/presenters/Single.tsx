@@ -1,10 +1,10 @@
 import { MiniButton } from "components/button";
 import { PlainText } from "components/container";
+import { Columns, Stacked } from "components/unflexible";
 import { extractFile } from "lib/cms";
 import { nl2br } from "lib/util";
 import { useRouter } from "next/router";
 import styled from "styled-components";
-import { Columns, Stacked } from "unflexible-ui-core";
 import { colors, screens, sizes } from "variables";
 import type { Shop, Tag } from "../";
 
@@ -124,7 +124,7 @@ export const Single = ({ shop }: Props) => {
                 <dt>公式サイト</dt>
                 <dd>
                   {shop.website ? (
-                    <a href={shop.website} target="_blank">
+                    <a href={shop.website} target="_blank" rel="noopener">
                       {shop.website}
                     </a>
                   ) : (

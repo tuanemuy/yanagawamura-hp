@@ -4,6 +4,7 @@ import { ListWithTitle, Panel } from "components/container";
 import { Villager } from "components/cta";
 import { Footer, Header, Main } from "components/layout";
 import { PageTitle } from "components/title";
+import { Columns, Page, PlainText, Stacked } from "components/unflexible";
 import {
   type Event,
   Link as EventLink,
@@ -29,8 +30,6 @@ import { extractFile } from "lib/cms";
 import { Order_By } from "lib/graphql";
 import { extractDescription, url } from "lib/util";
 import type { NextPage } from "next";
-import { Columns, PlainText, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors } from "variables";
 
 export async function getStaticPaths() {
@@ -53,10 +52,10 @@ export async function getStaticProps({ params }: any) {
 
   const getRestaurantPrefetcher = getGetRestaurantPrefetcher({ id });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getRestaurantPrefetcher.key,
-      getRestaurantPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getRestaurantPrefetcher.key,
+      queryFn: getRestaurantPrefetcher.fetcher,
+    }),
   );
 
   const getShopsPrefetcher = getGetShopsPrefetcher({
@@ -65,10 +64,10 @@ export async function getStaticProps({ params }: any) {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getShopsPrefetcher.key,
-      getShopsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getShopsPrefetcher.key,
+      queryFn: getShopsPrefetcher.fetcher,
+    }),
   );
 
   const getEventsPrefetcher = getGetEventsPrefetcher({
@@ -77,23 +76,26 @@ export async function getStaticProps({ params }: any) {
     orderBy: { created_at: Order_By.Desc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getEventsPrefetcher.key,
-      getEventsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getEventsPrefetcher.key,
+      queryFn: getEventsPrefetcher.fetcher,
+    }),
   );
 
   const getCategoriesPrefetcher = getGetCategoriesPrefetcher();
   prefetches.push(
-    queryClient.prefetchQuery(
-      getCategoriesPrefetcher.key,
-      getCategoriesPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getCategoriesPrefetcher.key,
+      queryFn: getCategoriesPrefetcher.fetcher,
+    }),
   );
 
   const getTagsPrefetcher = getGetTagsPrefetcher();
   prefetches.push(
-    queryClient.prefetchQuery(getTagsPrefetcher.key, getTagsPrefetcher.fetcher),
+    queryClient.prefetchQuery({
+      queryKey: getTagsPrefetcher.key,
+      queryFn: getTagsPrefetcher.fetcher,
+    }),
   );
 
   await Promise.all(prefetches);
@@ -156,7 +158,7 @@ const RestaurantSinglePage: NextPage<Props> = ({ id }) => {
       <Main color={colors.background} avoidHeader>
         <PageTitle title="飲食店" />
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <Columns justify="center">
             <Panel className="inview inview__scale0910 inview__delay1">
               {restaurant && <Single restaurant={restaurant} />}
@@ -170,7 +172,7 @@ const RestaurantSinglePage: NextPage<Props> = ({ id }) => {
           </Columns>
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="thin" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="thin" wrap>
           <Panel>
             <Stacked paddingPos="none">
               <PlainText>
@@ -194,7 +196,7 @@ const RestaurantSinglePage: NextPage<Props> = ({ id }) => {
           </Panel>
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <ListWithTitle
             title="物販・サービス店"
             subtitle="ここでしか出会えないもの。"
@@ -203,7 +205,7 @@ const RestaurantSinglePage: NextPage<Props> = ({ id }) => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="イベント"
             subtitle="笑顔でお待ちしております！"
@@ -213,7 +215,7 @@ const RestaurantSinglePage: NextPage<Props> = ({ id }) => {
           />
         </Stacked>
 
-        <Stacked wrap isSection>
+        <Stacked wrap>
           <Villager />
         </Stacked>
       </Main>

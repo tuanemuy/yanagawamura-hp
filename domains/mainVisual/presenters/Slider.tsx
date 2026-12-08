@@ -1,7 +1,8 @@
 import { extractFile } from "lib/cms";
+import { renderLoopBullets, repeatForLoop } from "lib/util";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
-import { Autoplay, Navigation, Pagination } from "swiper";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { colors, screens, sizes } from "variables";
 import type { MainVisual } from "../";
@@ -12,6 +13,7 @@ type Props = {
 
 export const Slider = ({ mainVisuals }: Props) => {
   const [width, setWidth] = useState<number | null>(null);
+  const slides = repeatForLoop(mainVisuals, 4);
 
   useEffect(() => {
     setWidth(window.innerWidth);
@@ -25,7 +27,10 @@ export const Slider = ({ mainVisuals }: Props) => {
           slidesPerView={"auto"}
           centeredSlides
           navigation
-          pagination
+          pagination={{
+            type: "custom",
+            renderCustom: renderLoopBullets(mainVisuals.length),
+          }}
           loop
           autoplay={{
             delay: 5000,
@@ -34,9 +39,9 @@ export const Slider = ({ mainVisuals }: Props) => {
           modules={[Navigation, Pagination, Autoplay]}
         >
           {width > screens.s &&
-            mainVisuals.map((mv: MainVisual, index: number) => {
+            slides.map(({ item: mv, index, key }) => {
               return (
-                <SwiperSlide key={mv.id}>
+                <SwiperSlide key={key}>
                   <Slide href={mv.url}>
                     <picture>
                       <source
@@ -91,9 +96,9 @@ export const Slider = ({ mainVisuals }: Props) => {
             })}
 
           {width <= screens.s &&
-            mainVisuals.map((mv: MainVisual, index: number) => {
+            slides.map(({ item: mv, index, key }) => {
               return (
-                <SwiperSlide key={mv.id}>
+                <SwiperSlide key={key}>
                   <Slide href={mv.url}>
                     <img
                       src={
@@ -129,6 +134,7 @@ export const Slider = ({ mainVisuals }: Props) => {
 const Component = styled.div`
   position: relative;
   width: 100%;
+  --swiper-pagination-bottom: 10px;
 
   .swiper-slide {
     width: 1180px;
@@ -138,6 +144,10 @@ const Component = styled.div`
   .swiper-button-prev,
   .swiper-button-next {
     color: ${colors.theme};
+  }
+
+  .swiper-pagination-custom .swiper-pagination-bullet {
+    margin: 0 var(--swiper-pagination-bullet-horizontal-gap, 4px);
   }
 
   .swiper-pagination-bullet-active {

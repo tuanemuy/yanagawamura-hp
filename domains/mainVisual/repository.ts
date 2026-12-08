@@ -1,8 +1,7 @@
-import type { QueryKey, UseQueryOptions } from "@tanstack/react-query";
+import type { UseQueryOptions } from "@tanstack/react-query";
 import { MainVisual } from "domains/mainVisual";
 import {
   type GetPostsQuery,
-  graphQLClient,
   type InputMaybe,
   Order_By,
   type Post,
@@ -14,7 +13,10 @@ type GetMainVisualsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery, QueryKey>;
+  options?: Omit<
+    UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetMainVisualsPrefetcher({
@@ -29,7 +31,7 @@ export function getGetMainVisualsPrefetcher({
     order_by: orderBy || { created_at: Order_By.Desc },
   });
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetPostsQuery.fetcher({
     post_type_slug: ["main_visual"],
     limit: limit || 9,
     offset: offset || 0,
@@ -49,7 +51,6 @@ export function useGetMainVisuals({
   options,
 }: GetMainVisualsVariables) {
   const getMainVisuals = useGetPostsQuery(
-    graphQLClient,
     {
       post_type_slug: ["main_visual"],
       limit: limit || 9,

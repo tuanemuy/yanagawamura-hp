@@ -27,7 +27,7 @@ export const ListWithTitle = ({
   }, []);
 
   return (
-    <Component reverse={reverse || false}>
+    <Component $reverse={reverse || false}>
       <div className="title inview inview__bt">
         <h2>{title}</h2>
       </div>
@@ -67,14 +67,14 @@ export const ListWithTitle = ({
 };
 
 type ComponentProps = {
-  reverse: boolean;
+  $reverse: boolean;
 };
 
 const Component = styled.div<ComponentProps>`
   .title {
     position: absolute;
     top: 0;
-    ${(p) => (p.reverse ? "right: 0;" : "left: 0;")}
+    ${(p) => (p.$reverse ? "right: 0;" : "left: 0;")}
     display: flex;
 
     > h2 {
@@ -99,7 +99,7 @@ const Component = styled.div<ComponentProps>`
   @media only screen and (max-width: ${screens.s}px) {
     .title {
       position: relative;
-      ${(p) => p.reverse && "justify-content: flex-end;"}
+      ${(p) => p.$reverse && "justify-content: flex-end;"}
 
       > h2 {
         writing-mode: horizontal-tb;
@@ -111,11 +111,13 @@ const Component = styled.div<ComponentProps>`
 
   .list {
     position: relative;
-    text-align: ${(p) => (p.reverse ? "right" : "left")};
+    text-align: ${(p) => (p.$reverse ? "right" : "left")};
     ${(p) =>
-      !p.reverse && `transform: translateX(calc(5rem * 1.3 + ${sizes.gapXL}));`}
+      !p.$reverse &&
+      `transform: translateX(calc(5rem * 1.3 + ${sizes.gapXL}));`}
     ${(p) =>
-      p.reverse && `transform: translateX(calc(-5rem * 1.3 - ${sizes.gapXL}));`}
+      p.$reverse &&
+      `transform: translateX(calc(-5rem * 1.3 - ${sizes.gapXL}));`}
 
     > p {
       font-size: 2.5rem;
@@ -129,7 +131,7 @@ const Component = styled.div<ComponentProps>`
       list-style: none;
 
       ${(p) =>
-        p.reverse &&
+        p.$reverse &&
         `
         flex-direction: row-reverse;
       `}
@@ -151,10 +153,10 @@ const Component = styled.div<ComponentProps>`
   @media only screen and (max-width: ${screens.m}px) {
     .list {
       ${(p) =>
-        !p.reverse &&
+        !p.$reverse &&
         `transform: translateX(calc(3.5rem * 1.3 + ${sizes.gapL}));`}
       ${(p) =>
-        p.reverse &&
+        p.$reverse &&
         `transform: translateX(calc(-3.5rem * 1.3 - ${sizes.gapL}));`}
 
       > p {
@@ -187,7 +189,7 @@ const Component = styled.div<ComponentProps>`
     margin-top: ${sizes.gapL};
 
     ${(p) =>
-      p.reverse &&
+      p.$reverse &&
       `
         flex-direction: row-reverse;
       `}

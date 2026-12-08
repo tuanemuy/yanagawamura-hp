@@ -1,9 +1,9 @@
 import { MiniButton } from "components/button";
 import { PlainText } from "components/container";
+import { Columns, Stacked } from "components/unflexible";
 import { format } from "date-fns";
 import { useRouter } from "next/router";
 import styled from "styled-components";
-import { Columns, Stacked } from "unflexible-ui-core";
 import { colors, screens, sizes } from "variables";
 import type { News, Tag } from "../";
 

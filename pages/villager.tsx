@@ -4,6 +4,13 @@ import { ListWithTitle, Panel } from "components/container";
 import { Footer, Header, Main } from "components/layout";
 import { PageTitle } from "components/title";
 import {
+  Columns,
+  Figure,
+  Page,
+  PlainText,
+  Stacked,
+} from "components/unflexible";
+import {
   type Event,
   Link as EventLink,
   getGetEventsPrefetcher,
@@ -24,8 +31,6 @@ import {
 import { Order_By } from "lib/graphql";
 import { url } from "lib/util";
 import type { NextPage } from "next";
-import { Columns, Figure, PlainText, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors, fonts } from "variables";
 
 export async function getStaticProps() {
@@ -38,10 +43,10 @@ export async function getStaticProps() {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getRestaurantsPrefetcher.key,
-      getRestaurantsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getRestaurantsPrefetcher.key,
+      queryFn: getRestaurantsPrefetcher.fetcher,
+    }),
   );
 
   const getShopsPrefetcher = getGetShopsPrefetcher({
@@ -50,10 +55,10 @@ export async function getStaticProps() {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getShopsPrefetcher.key,
-      getShopsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getShopsPrefetcher.key,
+      queryFn: getShopsPrefetcher.fetcher,
+    }),
   );
 
   const getEventsPrefetcher = getGetEventsPrefetcher({
@@ -62,10 +67,10 @@ export async function getStaticProps() {
     orderBy: { created_at: Order_By.Desc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getEventsPrefetcher.key,
-      getEventsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getEventsPrefetcher.key,
+      queryFn: getEventsPrefetcher.fetcher,
+    }),
   );
 
   await Promise.all(prefetches);
@@ -111,7 +116,7 @@ const VillagerPage: NextPage = () => {
       <Main color={colors.background} avoidHeader>
         <PageTitle title="ヤナガワ村民募集" />
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <Panel className="inview inview__bt inview__delay1">
             <Stacked paddingPos="none">
               <PlainText
@@ -167,7 +172,7 @@ const VillagerPage: NextPage = () => {
           </Panel>
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <Panel className="inview inview__bt inview__delay1">
             <Stacked paddingPos="none">
               <PlainText
@@ -205,7 +210,7 @@ const VillagerPage: NextPage = () => {
         </Stacked>
 
         <Stacked>
-          <Stacked paddingPos="none" wrap isSection>
+          <Stacked paddingPos="none" wrap>
             <ListWithTitle
               title="飲食店"
               subtitle="笑顔でお待ちしております！"
@@ -216,7 +221,7 @@ const VillagerPage: NextPage = () => {
             />
           </Stacked>
 
-          <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+          <Stacked paddingPos="top" paddingSize="narrow" wrap>
             <ListWithTitle
               title="物販・サービス店"
               subtitle="ここでしか出会えないもの。"
@@ -226,7 +231,7 @@ const VillagerPage: NextPage = () => {
             />
           </Stacked>
 
-          <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+          <Stacked paddingPos="top" paddingSize="narrow" wrap>
             <ListWithTitle
               title="イベント"
               subtitle="一緒に盛り上がろう！"

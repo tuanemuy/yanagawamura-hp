@@ -1,11 +1,10 @@
-import type { QueryKey, UseQueryOptions } from "@tanstack/react-query";
+import type { UseQueryOptions } from "@tanstack/react-query";
 import {
   type Category,
   type GetCategorizedPostsQuery,
   type GetPostQuery,
   type GetPostsQuery,
   type GetTaggedPostsQuery,
-  graphQLClient,
   type InputMaybe,
   Order_By,
   type Post,
@@ -24,12 +23,15 @@ import { Shop } from "./";
 
 type GetShopVariables = {
   id: number;
-  options?: UseQueryOptions<GetPostQuery, unknown, GetPostQuery, QueryKey>;
+  options?: Omit<
+    UseQueryOptions<GetPostQuery, unknown, GetPostQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetShopPrefetcher({ id }: GetShopVariables) {
   const key = useGetPostQuery.getKey({ id });
-  const fetcher = useGetPostQuery.fetcher(graphQLClient, { id });
+  const fetcher = useGetPostQuery.fetcher({ id });
 
   return {
     key,
@@ -38,7 +40,7 @@ export function getGetShopPrefetcher({ id }: GetShopVariables) {
 }
 
 export function useGetShop({ id, options }: GetShopVariables) {
-  const getShop = useGetPostQuery(graphQLClient, { id }, options);
+  const getShop = useGetPostQuery({ id }, options);
   const shop = getShop.data?.post_by_pk
     ? Shop.fromPost(getShop.data.post_by_pk as Post)
     : null;
@@ -53,7 +55,10 @@ type GetShopsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery, QueryKey>;
+  options?: Omit<
+    UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetShopsPrefetcher({
@@ -68,7 +73,7 @@ export function getGetShopsPrefetcher({
     order_by: orderBy || { created_at: Order_By.Desc },
   });
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetPostsQuery.fetcher({
     post_type_slug: ["shop"],
     limit: limit || 9,
     offset: offset || 0,
@@ -88,7 +93,6 @@ export function useGetShops({
   options,
 }: GetShopsVariables) {
   const getShops = useGetPostsQuery(
-    graphQLClient,
     {
       post_type_slug: ["shop"],
       limit: limit || 9,
@@ -120,11 +124,9 @@ type GetTaggedShopsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Tag_Order_By[] | Post_Tag_Order_By>;
-  options?: UseQueryOptions<
-    GetTaggedPostsQuery,
-    unknown,
-    GetTaggedPostsQuery,
-    QueryKey
+  options?: Omit<
+    UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>,
+    "queryKey"
   >;
 };
 
@@ -142,7 +144,7 @@ export function getGetTaggedShopsPrefetcher({
     order_by: orderBy || { post: { created_at: Order_By.Desc } },
   });
 
-  const fetcher = useGetTaggedPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetTaggedPostsQuery.fetcher({
     tag_id: tagId,
     post_type_slug: ["shop"],
     limit: limit || 9,
@@ -164,7 +166,6 @@ export function useGetTaggedShops({
   options,
 }: GetTaggedShopsVariables) {
   const getTaggedShops = useGetTaggedPostsQuery(
-    graphQLClient,
     {
       tag_id: tagId,
       post_type_slug: ["shop"],
@@ -200,11 +201,13 @@ type GetCategorizedShopsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: UseQueryOptions<
-    GetCategorizedPostsQuery,
-    unknown,
-    GetCategorizedPostsQuery,
-    QueryKey
+  options?: Omit<
+    UseQueryOptions<
+      GetCategorizedPostsQuery,
+      unknown,
+      GetCategorizedPostsQuery
+    >,
+    "queryKey"
   >;
 };
 
@@ -222,7 +225,7 @@ export function getGetCategorizedShopsPrefetcher({
     order_by: orderBy || { created_at: Order_By.Desc },
   });
 
-  const fetcher = useGetCategorizedPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetCategorizedPostsQuery.fetcher({
     category_id: categoryId,
     post_type_slug: ["shop"],
     limit: limit || 9,
@@ -244,7 +247,6 @@ export function useGetCategorizedShops({
   options,
 }: GetCategorizedShopsVariables) {
   const getCategorizedShops = useGetCategorizedPostsQuery(
-    graphQLClient,
     {
       category_id: categoryId,
       post_type_slug: ["shop"],
@@ -281,7 +283,7 @@ export function getGetCategoriesPrefetcher() {
     post_type_slug: ["shop"],
   });
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetPostsQuery.fetcher({
     post_type_slug: ["shop"],
   });
 
@@ -292,7 +294,7 @@ export function getGetCategoriesPrefetcher() {
 }
 
 export function useGetCategories() {
-  const getCategories = useGetCategoriesQuery(graphQLClient, {
+  const getCategories = useGetCategoriesQuery({
     post_type_slug: ["shop"],
   });
 
@@ -305,7 +307,7 @@ export function useGetCategories() {
 export function getGetTagsPrefetcher() {
   const key = useGetTagsQuery.getKey();
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient);
+  const fetcher = useGetPostsQuery.fetcher();
 
   return {
     key,
@@ -314,7 +316,7 @@ export function getGetTagsPrefetcher() {
 }
 
 export function useGetTags() {
-  const getTags = useGetTagsQuery(graphQLClient);
+  const getTags = useGetTagsQuery();
 
   return {
     isFetching: getTags.isFetching,

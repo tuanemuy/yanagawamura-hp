@@ -10,7 +10,7 @@ type Props = {
 
 export const Main = ({ color, avoidHeader, children }: Props) => {
   return (
-    <Component color={color} avoidHeader={avoidHeader || false}>
+    <Component color={color} $avoidHeader={avoidHeader || false}>
       {children}
     </Component>
   );
@@ -18,13 +18,13 @@ export const Main = ({ color, avoidHeader, children }: Props) => {
 
 type ComponentProps = {
   color: string;
-  avoidHeader: boolean;
+  $avoidHeader: boolean;
 };
 
 const Component = styled.main<ComponentProps>`
   background-color: ${(p) => p.color};
   ${(p) =>
-    p.avoidHeader &&
+    p.$avoidHeader &&
     `
     padding-top: 110.39px;
     padding-top: 0px;

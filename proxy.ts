@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
-export const middleware = (req: NextRequest) => {
+export const proxy = (req: NextRequest) => {
   if (process.env.BASIC_AUTH === "required") {
     if (req.nextUrl.pathname.startsWith("/")) {
       const authorizationHeader = req.headers.get("authorization");

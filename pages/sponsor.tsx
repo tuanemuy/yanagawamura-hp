@@ -1,9 +1,8 @@
 import { PlainText as MyPlainText, Panel } from "components/container";
 import { Footer, Header, Main } from "components/layout";
 import { PageTitle } from "components/title";
+import { Block, Columns, Page, Stacked } from "components/unflexible";
 import type { NextPage } from "next";
-import { Block, Columns, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors } from "variables";
 
 const SponsorPage: NextPage = () => {
@@ -21,7 +20,7 @@ const SponsorPage: NextPage = () => {
       <Main color={colors.background} avoidHeader>
         <PageTitle title="スポンサー紹介" />
 
-        <Stacked paddingSize="narrow" wrap isSection>
+        <Stacked paddingSize="narrow" wrap>
           <Columns justify="center">
             <Block maxWidth="900px" widthXL="100%">
               <Panel>

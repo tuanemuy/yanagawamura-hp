@@ -6,6 +6,13 @@ import { Villager } from "components/cta";
 import { Footer, Header, Main } from "components/layout";
 import { PageTitle } from "components/title";
 import {
+  Block,
+  Columns,
+  Page,
+  PlainText,
+  Stacked,
+} from "components/unflexible";
+import {
   type Event,
   Link as EventLink,
   getGetEventsPrefetcher,
@@ -26,8 +33,6 @@ import {
 import { Order_By } from "lib/graphql";
 import { url } from "lib/util";
 import type { NextPage } from "next";
-import { Block, Columns, PlainText, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors, fonts } from "variables";
 
 export async function getStaticProps() {
@@ -40,10 +45,10 @@ export async function getStaticProps() {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getRestaurantsPrefetcher.key,
-      getRestaurantsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getRestaurantsPrefetcher.key,
+      queryFn: getRestaurantsPrefetcher.fetcher,
+    }),
   );
 
   const getShopsPrefetcher = getGetShopsPrefetcher({
@@ -52,10 +57,10 @@ export async function getStaticProps() {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getShopsPrefetcher.key,
-      getShopsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getShopsPrefetcher.key,
+      queryFn: getShopsPrefetcher.fetcher,
+    }),
   );
 
   const getEventsPrefetcher = getGetEventsPrefetcher({
@@ -64,10 +69,10 @@ export async function getStaticProps() {
     orderBy: { created_at: Order_By.Desc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getEventsPrefetcher.key,
-      getEventsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getEventsPrefetcher.key,
+      queryFn: getEventsPrefetcher.fetcher,
+    }),
   );
 
   await Promise.all(prefetches);
@@ -113,7 +118,7 @@ const WantedPage: NextPage = () => {
       <Main color={colors.background} avoidHeader>
         <PageTitle title="協力してくれる方募集中！" />
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <PlainText
             baseAlign="center"
             h2Align="center"
@@ -132,7 +137,7 @@ const WantedPage: NextPage = () => {
           </PlainText>
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <Columns repeatXL={2} repeatS={1} gap="wide">
             <Block height="100%">
               <Panel
@@ -168,7 +173,7 @@ const WantedPage: NextPage = () => {
           </Columns>
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <Stacked paddingPos="none">
             <PlainText baseAlign="center">
               <p className="inview inview__bt inview__delay1">
@@ -190,7 +195,7 @@ const WantedPage: NextPage = () => {
           </Stacked>
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <ListWithTitle
             title="飲食店"
             subtitle="笑顔でお待ちしております！"
@@ -201,7 +206,7 @@ const WantedPage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="物販・サービス店"
             subtitle="ここでしか出会えないもの。"
@@ -211,7 +216,7 @@ const WantedPage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="イベント"
             subtitle="一緒に盛り上がろう！"
@@ -220,7 +225,7 @@ const WantedPage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked wrap isSection>
+        <Stacked wrap>
           <Villager />
         </Stacked>
       </Main>

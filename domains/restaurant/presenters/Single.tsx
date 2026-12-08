@@ -1,5 +1,6 @@
 import { MiniButton } from "components/button";
 import { PlainText } from "components/container";
+import { Block, Columns, Stacked } from "components/unflexible";
 import { type Media, ListItem as MediaItem } from "domains/media";
 import { type Menu, ListItem as MenuItem } from "domains/menu";
 import { type Staff, ListItem as StaffItem } from "domains/staff";
@@ -7,7 +8,6 @@ import { extractFile } from "lib/cms";
 import { nl2br } from "lib/util";
 import { useRouter } from "next/router";
 import styled from "styled-components";
-import { Block, Columns, Stacked } from "unflexible-ui-core";
 import { colors, screens, sizes } from "variables";
 import type { Restaurant, Tag } from "../";
 
@@ -139,7 +139,7 @@ export const Single = ({ restaurant }: Props) => {
                 <dt>公式サイト</dt>
                 <dd>
                   {restaurant.website ? (
-                    <a href={restaurant.website} target="_blank">
+                    <a href={restaurant.website} target="_blank" rel="noopener">
                       {restaurant.website}
                     </a>
                   ) : (

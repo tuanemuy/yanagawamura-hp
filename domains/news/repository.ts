@@ -1,4 +1,4 @@
-import type { QueryKey, UseQueryOptions } from "@tanstack/react-query";
+import type { UseQueryOptions } from "@tanstack/react-query";
 import { News } from "domains/news";
 import {
   type Category,
@@ -6,7 +6,6 @@ import {
   type GetPostQuery,
   type GetPostsQuery,
   type GetTaggedPostsQuery,
-  graphQLClient,
   type InputMaybe,
   Order_By,
   type Post,
@@ -24,12 +23,15 @@ import {
 
 type GetNewsVariables = {
   id: number;
-  options?: UseQueryOptions<GetPostQuery, unknown, GetPostQuery, QueryKey>;
+  options?: Omit<
+    UseQueryOptions<GetPostQuery, unknown, GetPostQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetNewsPrefetcher({ id }: GetNewsVariables) {
   const key = useGetPostQuery.getKey({ id });
-  const fetcher = useGetPostQuery.fetcher(graphQLClient, { id });
+  const fetcher = useGetPostQuery.fetcher({ id });
 
   return {
     key,
@@ -38,7 +40,7 @@ export function getGetNewsPrefetcher({ id }: GetNewsVariables) {
 }
 
 export function useGetNews({ id, options }: GetNewsVariables) {
-  const getNews = useGetPostQuery(graphQLClient, { id }, options);
+  const getNews = useGetPostQuery({ id }, options);
   const news = getNews.data?.post_by_pk
     ? News.fromPost(getNews.data.post_by_pk as Post)
     : null;
@@ -53,7 +55,10 @@ type GetNewsArchiveVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery, QueryKey>;
+  options?: Omit<
+    UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetNewsArchivePrefetcher({
@@ -68,7 +73,7 @@ export function getGetNewsArchivePrefetcher({
     order_by: orderBy || { created_at: Order_By.Desc },
   });
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetPostsQuery.fetcher({
     post_type_slug: ["news"],
     limit: limit || 9,
     offset: offset || 0,
@@ -88,7 +93,6 @@ export function useGetNewsArchive({
   options,
 }: GetNewsArchiveVariables) {
   const getNewsArchive = useGetPostsQuery(
-    graphQLClient,
     {
       post_type_slug: ["news"],
       limit: limit || 9,
@@ -120,11 +124,9 @@ type GetTaggedNewsArchiveVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Tag_Order_By[] | Post_Tag_Order_By>;
-  options?: UseQueryOptions<
-    GetTaggedPostsQuery,
-    unknown,
-    GetTaggedPostsQuery,
-    QueryKey
+  options?: Omit<
+    UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>,
+    "queryKey"
   >;
 };
 
@@ -142,7 +144,7 @@ export function getGetTaggedNewsArchivePrefetcher({
     order_by: orderBy || { post: { created_at: Order_By.Desc } },
   });
 
-  const fetcher = useGetTaggedPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetTaggedPostsQuery.fetcher({
     tag_id: tagId,
     post_type_slug: ["news"],
     limit: limit || 9,
@@ -164,7 +166,6 @@ export function useGetTaggedNewsArchive({
   options,
 }: GetTaggedNewsArchiveVariables) {
   const getTaggedNewsArchive = useGetTaggedPostsQuery(
-    graphQLClient,
     {
       tag_id: tagId,
       post_type_slug: ["news"],
@@ -201,11 +202,13 @@ type GetCategorizedNewsArchiveVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: UseQueryOptions<
-    GetCategorizedPostsQuery,
-    unknown,
-    GetCategorizedPostsQuery,
-    QueryKey
+  options?: Omit<
+    UseQueryOptions<
+      GetCategorizedPostsQuery,
+      unknown,
+      GetCategorizedPostsQuery
+    >,
+    "queryKey"
   >;
 };
 
@@ -223,7 +226,7 @@ export function getGetCategorizedNewsArchivePrefetcher({
     order_by: orderBy || { created_at: Order_By.Desc },
   });
 
-  const fetcher = useGetCategorizedPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetCategorizedPostsQuery.fetcher({
     category_id: categoryId,
     post_type_slug: ["news"],
     limit: limit || 9,
@@ -245,7 +248,6 @@ export function useGetCategorizedNewsArchive({
   options,
 }: GetCategorizedNewsArchiveVariables) {
   const getCategorizedNewsArchive = useGetCategorizedPostsQuery(
-    graphQLClient,
     {
       category_id: categoryId,
       post_type_slug: ["news"],
@@ -282,7 +284,7 @@ export function getGetCategoriesPrefetcher() {
     post_type_slug: ["news"],
   });
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetPostsQuery.fetcher({
     post_type_slug: ["news"],
   });
 
@@ -293,7 +295,7 @@ export function getGetCategoriesPrefetcher() {
 }
 
 export function useGetCategories() {
-  const getCategories = useGetCategoriesQuery(graphQLClient, {
+  const getCategories = useGetCategoriesQuery({
     post_type_slug: ["news"],
   });
 
@@ -306,7 +308,7 @@ export function useGetCategories() {
 export function getGetTagsPrefetcher() {
   const key = useGetTagsQuery.getKey();
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient);
+  const fetcher = useGetPostsQuery.fetcher();
 
   return {
     key,
@@ -315,7 +317,7 @@ export function getGetTagsPrefetcher() {
 }
 
 export function useGetTags() {
-  const getTags = useGetTagsQuery(graphQLClient);
+  const getTags = useGetTagsQuery();
 
   return {
     isFetching: getTags.isFetching,

@@ -17,7 +17,7 @@ export const LargeSideIconLink = ({
   active,
 }: Props) => {
   return (
-    <Component href={to} target={target || "_self"} active={active || false}>
+    <Component href={to} target={target || "_self"} $active={active || false}>
       <span className="icon" dangerouslySetInnerHTML={{ __html: iconTag }} />
       <span className="name">{name}</span>
     </Component>
@@ -25,7 +25,7 @@ export const LargeSideIconLink = ({
 };
 
 type ComponentProps = {
-  active: boolean;
+  $active: boolean;
 };
 
 const Component = styled.a<ComponentProps>`
@@ -39,7 +39,7 @@ const Component = styled.a<ComponentProps>`
   border-radius: 5px;
 
   ${(p) =>
-    p.active &&
+    p.$active &&
     `
     color: ${colors.white};
     background-color: ${colors.black};
@@ -66,7 +66,7 @@ const Component = styled.a<ComponentProps>`
     }
 
     ${(p) =>
-      p.active &&
+      p.$active &&
       `
       background-color: ${colors.white};
 

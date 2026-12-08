@@ -5,6 +5,14 @@ import { Concept } from "components/content";
 import { Villager } from "components/cta";
 import { Footer, Header, Main } from "components/layout";
 import {
+  Block,
+  Columns,
+  Figure,
+  Page,
+  PlainText,
+  Stacked,
+} from "components/unflexible";
+import {
   type Event,
   Link as EventLink,
   getGetEventsPrefetcher,
@@ -35,8 +43,6 @@ import {
 import { Order_By } from "lib/graphql";
 import { url } from "lib/util";
 import type { NextPage } from "next";
-import { Block, Columns, Figure, PlainText, Stacked } from "unflexible-ui-core";
-import { Page } from "unflexible-ui-next-page";
 import { colors, fonts } from "variables";
 
 export async function getStaticProps() {
@@ -49,10 +55,10 @@ export async function getStaticProps() {
     orderBy: { created_at: Order_By.Desc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getMainVisualsPrefetcher.key,
-      getMainVisualsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getMainVisualsPrefetcher.key,
+      queryFn: getMainVisualsPrefetcher.fetcher,
+    }),
   );
 
   const getNewsArchivePrefetcher = getGetNewsArchivePrefetcher({
@@ -61,10 +67,10 @@ export async function getStaticProps() {
     orderBy: { created_at: Order_By.Desc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getNewsArchivePrefetcher.key,
-      getNewsArchivePrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getNewsArchivePrefetcher.key,
+      queryFn: getNewsArchivePrefetcher.fetcher,
+    }),
   );
 
   const getRestaurantsPrefetcher = getGetRestaurantsPrefetcher({
@@ -73,10 +79,10 @@ export async function getStaticProps() {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getRestaurantsPrefetcher.key,
-      getRestaurantsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getRestaurantsPrefetcher.key,
+      queryFn: getRestaurantsPrefetcher.fetcher,
+    }),
   );
 
   const getShopsPrefetcher = getGetShopsPrefetcher({
@@ -85,10 +91,10 @@ export async function getStaticProps() {
     orderBy: { title: Order_By.Asc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getShopsPrefetcher.key,
-      getShopsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getShopsPrefetcher.key,
+      queryFn: getShopsPrefetcher.fetcher,
+    }),
   );
 
   const getEventsPrefetcher = getGetEventsPrefetcher({
@@ -97,10 +103,10 @@ export async function getStaticProps() {
     orderBy: { created_at: Order_By.Desc },
   });
   prefetches.push(
-    queryClient.prefetchQuery(
-      getEventsPrefetcher.key,
-      getEventsPrefetcher.fetcher,
-    ),
+    queryClient.prefetchQuery({
+      queryKey: getEventsPrefetcher.key,
+      queryFn: getEventsPrefetcher.fetcher,
+    }),
   );
 
   await Promise.all(prefetches);
@@ -154,19 +160,19 @@ const HomePage: NextPage = () => {
       footer={<Footer />}
     >
       <Main color={colors.background} avoidHeader>
-        <Stacked paddingPos="none" isSection>
+        <Stacked paddingPos="none">
           <Headline news={newsArchive} />
         </Stacked>
 
-        <Stacked paddingPos="none" isSection zIndex={2}>
+        <Stacked paddingPos="none" zIndex={2}>
           <Slider mainVisuals={mainVisuals} />
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <Concept />
         </Stacked>
 
-        <Stacked paddingPos="top" wrap isSection>
+        <Stacked paddingPos="top" wrap>
           <ListWithTitle
             title="飲食店"
             subtitle="笑顔でお待ちしております！"
@@ -177,7 +183,7 @@ const HomePage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="物販・サービス店"
             subtitle="ここでしか出会えないもの。"
@@ -187,7 +193,7 @@ const HomePage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked paddingPos="top" paddingSize="narrow" wrap isSection>
+        <Stacked paddingPos="top" paddingSize="narrow" wrap>
           <ListWithTitle
             title="イベント"
             subtitle="一緒に盛り上がろう！"
@@ -196,11 +202,11 @@ const HomePage: NextPage = () => {
           />
         </Stacked>
 
-        <Stacked wrap isSection>
+        <Stacked wrap>
           <Villager />
         </Stacked>
 
-        <Stacked wrap isSection color={colors.deepBlack}>
+        <Stacked wrap color={colors.deepBlack}>
           <Stacked paddingPos="none">
             <PlainText
               h2SizeXL="3.25rem"
@@ -209,7 +215,7 @@ const HomePage: NextPage = () => {
               h2Family={fonts.heading}
               h2Color={colors.white}
               h2Align="center"
-              h2Weight={400}
+              h2Weight="400"
               h3Color={colors.white}
               h3Align="center"
               h3Weight="400"

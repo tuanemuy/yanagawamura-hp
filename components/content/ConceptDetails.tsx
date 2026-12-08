@@ -15,7 +15,7 @@ export const ConceptDetails = ({
   reverse,
 }: Props) => {
   return (
-    <Component reverse={reverse || false}>
+    <Component $reverse={reverse || false}>
       <div className="header inview inview__bt inview__delay1">
         <h2 dangerouslySetInnerHTML={{ __html: title }} />
       </div>
@@ -51,13 +51,13 @@ export const ConceptDetails = ({
 };
 
 type ComponentProps = {
-  reverse: boolean;
+  $reverse: boolean;
 };
 
 const Component = styled.div<ComponentProps>`
   position: relative;
   display: flex;
-  flex-direction: ${(p) => (p.reverse ? "row" : "row-reverse")};
+  flex-direction: ${(p) => (p.$reverse ? "row" : "row-reverse")};
   gap: ${sizes.gapXL};
 
   @media only screen and (max-width: ${screens.l}px) {
@@ -95,13 +95,13 @@ const Component = styled.div<ComponentProps>`
   @media only screen and (max-width: ${screens.m}px) {
     .header {
       display: flex;
-      justify-content: ${(p) => (p.reverse ? "flex-start" : "flex-end")};
+      justify-content: ${(p) => (p.$reverse ? "flex-start" : "flex-end")};
 
       h2 {
         writing-mode: horizontal-tb;
         font-size: 4rem;
         font-feature-settings: "palt";
-        text-align: ${(p) => (p.reverse ? "left" : "right")};
+        text-align: ${(p) => (p.$reverse ? "left" : "right")};
         text-shadow: 5px 5px 0px ${colors.background},
           5px 0px 0 ${colors.background}, 5px -5px 0 ${colors.background},
           -5px 5px ${colors.background}, -5px 0px ${colors.background},
@@ -151,9 +151,9 @@ const Component = styled.div<ComponentProps>`
     ul {
       position: absolute;
       top: 0;
-      ${(p) => (p.reverse ? "left: 0;" : "right: 0;")};
+      ${(p) => (p.$reverse ? "left: 0;" : "right: 0;")};
       display: flex;
-      flex-direction: ${(p) => (p.reverse ? "row" : "row-reverse")};
+      flex-direction: ${(p) => (p.$reverse ? "row" : "row-reverse")};
       gap: calc(${sizes.gapM} * 1.5);
       list-style: none;
     }

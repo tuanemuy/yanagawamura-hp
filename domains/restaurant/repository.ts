@@ -1,4 +1,4 @@
-import type { QueryKey, UseQueryOptions } from "@tanstack/react-query";
+import type { UseQueryOptions } from "@tanstack/react-query";
 import { Restaurant } from "domains/restaurant";
 import {
   type Category,
@@ -6,7 +6,6 @@ import {
   type GetPostQuery,
   type GetPostsQuery,
   type GetTaggedPostsQuery,
-  graphQLClient,
   type InputMaybe,
   Order_By,
   type Post,
@@ -24,12 +23,15 @@ import {
 
 type GetRestaurantVariables = {
   id: number;
-  options?: UseQueryOptions<GetPostQuery, unknown, GetPostQuery, QueryKey>;
+  options?: Omit<
+    UseQueryOptions<GetPostQuery, unknown, GetPostQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetRestaurantPrefetcher({ id }: GetRestaurantVariables) {
   const key = useGetPostQuery.getKey({ id });
-  const fetcher = useGetPostQuery.fetcher(graphQLClient, { id });
+  const fetcher = useGetPostQuery.fetcher({ id });
 
   return {
     key,
@@ -38,7 +40,7 @@ export function getGetRestaurantPrefetcher({ id }: GetRestaurantVariables) {
 }
 
 export function useGetRestaurant({ id, options }: GetRestaurantVariables) {
-  const getRestaurant = useGetPostQuery(graphQLClient, { id }, options);
+  const getRestaurant = useGetPostQuery({ id }, options);
   const restaurant = getRestaurant.data?.post_by_pk
     ? Restaurant.fromPost(getRestaurant.data.post_by_pk as Post)
     : null;
@@ -53,7 +55,10 @@ type GetRestaurantsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery, QueryKey>;
+  options?: Omit<
+    UseQueryOptions<GetPostsQuery, unknown, GetPostsQuery>,
+    "queryKey"
+  >;
 };
 
 export function getGetRestaurantsPrefetcher({
@@ -68,7 +73,7 @@ export function getGetRestaurantsPrefetcher({
     order_by: orderBy || { created_at: Order_By.Desc },
   });
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetPostsQuery.fetcher({
     post_type_slug: ["restaurant"],
     limit: limit || 9,
     offset: offset || 0,
@@ -88,7 +93,6 @@ export function useGetRestaurants({
   options,
 }: GetRestaurantsVariables) {
   const getRestaurants = useGetPostsQuery(
-    graphQLClient,
     {
       post_type_slug: ["restaurant"],
       limit: limit || 9,
@@ -120,11 +124,9 @@ type GetTaggedRestaurantsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Tag_Order_By[] | Post_Tag_Order_By>;
-  options?: UseQueryOptions<
-    GetTaggedPostsQuery,
-    unknown,
-    GetTaggedPostsQuery,
-    QueryKey
+  options?: Omit<
+    UseQueryOptions<GetTaggedPostsQuery, unknown, GetTaggedPostsQuery>,
+    "queryKey"
   >;
 };
 
@@ -142,7 +144,7 @@ export function getGetTaggedRestaurantsPrefetcher({
     order_by: orderBy || { post: { created_at: Order_By.Desc } },
   });
 
-  const fetcher = useGetTaggedPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetTaggedPostsQuery.fetcher({
     tag_id: tagId,
     post_type_slug: ["restaurant"],
     limit: limit || 9,
@@ -164,7 +166,6 @@ export function useGetTaggedRestaurants({
   options,
 }: GetTaggedRestaurantsVariables) {
   const getTaggedRestaurants = useGetTaggedPostsQuery(
-    graphQLClient,
     {
       tag_id: tagId,
       post_type_slug: ["restaurant"],
@@ -201,11 +202,13 @@ type GetCategorizedRestaurantsVariables = {
   limit?: number;
   offset?: number;
   orderBy?: InputMaybe<Post_Order_By[] | Post_Order_By>;
-  options?: UseQueryOptions<
-    GetCategorizedPostsQuery,
-    unknown,
-    GetCategorizedPostsQuery,
-    QueryKey
+  options?: Omit<
+    UseQueryOptions<
+      GetCategorizedPostsQuery,
+      unknown,
+      GetCategorizedPostsQuery
+    >,
+    "queryKey"
   >;
 };
 
@@ -223,7 +226,7 @@ export function getGetCategorizedRestaurantsPrefetcher({
     order_by: orderBy || { created_at: Order_By.Desc },
   });
 
-  const fetcher = useGetCategorizedPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetCategorizedPostsQuery.fetcher({
     category_id: categoryId,
     post_type_slug: ["restaurant"],
     limit: limit || 9,
@@ -245,7 +248,6 @@ export function useGetCategorizedRestaurants({
   options,
 }: GetCategorizedRestaurantsVariables) {
   const getCategorizedRestaurants = useGetCategorizedPostsQuery(
-    graphQLClient,
     {
       category_id: categoryId,
       post_type_slug: ["restaurant"],
@@ -282,7 +284,7 @@ export function getGetCategoriesPrefetcher() {
     post_type_slug: ["restaurant"],
   });
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient, {
+  const fetcher = useGetPostsQuery.fetcher({
     post_type_slug: ["restaurant"],
   });
 
@@ -293,7 +295,7 @@ export function getGetCategoriesPrefetcher() {
 }
 
 export function useGetCategories() {
-  const getCategories = useGetCategoriesQuery(graphQLClient, {
+  const getCategories = useGetCategoriesQuery({
     post_type_slug: ["restaurant"],
   });
 
@@ -306,7 +308,7 @@ export function useGetCategories() {
 export function getGetTagsPrefetcher() {
   const key = useGetTagsQuery.getKey();
 
-  const fetcher = useGetPostsQuery.fetcher(graphQLClient);
+  const fetcher = useGetPostsQuery.fetcher();
 
   return {
     key,
@@ -315,7 +317,7 @@ export function getGetTagsPrefetcher() {
 }
 
 export function useGetTags() {
-  const getTags = useGetTagsQuery(graphQLClient);
+  const getTags = useGetTagsQuery();
 
   return {
     isFetching: getTags.isFetching,
