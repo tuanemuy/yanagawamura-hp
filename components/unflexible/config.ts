@@ -42,7 +42,7 @@ export type PlainTextConfig = {
     | "LetterSpacing"}`]: string;
 };
 
-// 各セクションは、指定したキーだけ既定値を置き換える。
+// 各セクションは、指定した最上位のキーだけ既定値を置き換える（入れ子の値は丸ごと置き換わる）。
 export type UnflexibleConfig = {
   wrap?: Partial<WrapConfig>;
   stacked?: Partial<StackedConfig>;

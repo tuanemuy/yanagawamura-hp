@@ -1,8 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // next dev が AGENTS.md を作って作業ツリーを変えないようにする（ADR-006）
+  agentRules: false,
   compiler: {
     styledComponents: true,
+  },
+  experimental: {
+    agentUpgrade: false,
   },
   // 柳川町飲み歩きガイドマップ（public/guide/ の静的サイト）
   async rewrites() {

@@ -99,7 +99,7 @@ type Resolved = {
   size: Record<Breakpoint, string>;
 };
 
-// 画面幅ごとの文字の大きさは、指定がなければ一つ広い画面幅の指定を、それもなければ設定の値を使う。
+// 画面幅ごとの文字の大きさは、指定がなければより広い画面幅の指定を広いほうへ順にさかのぼり、どれも無ければ設定の値を使う。
 function resolve(
   level: TextLevel,
   props: Props,
