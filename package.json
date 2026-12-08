@@ -9,7 +9,8 @@
     "lint": "biome lint",
     "lint:fix": "biome check --write",
     "format": "biome format --write",
-    "generate": "dotenv-cli -c -- graphql-codegen --config ./lib/graphql/codegen.js"
+    "generate": "dotenv-cli -c -- graphql-codegen --config ./lib/graphql/codegen.js",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"**/*.test.ts\""
   },
   "engines": {
     "node": "22.x"

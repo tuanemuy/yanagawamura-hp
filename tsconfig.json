@@ -14,20 +14,9 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    // 副作用で読み込む CSS（ress、swiper/css など）は型の宣言がなく、確かめると解決できない import として止まる
-    "noUncheckedSideEffectImports": false,
+    "allowImportingTsExtensions": true,
     "paths": {
-      "components": ["./components"],
-      "components/*": ["./components/*"],
-      "domains": ["./domains"],
-      "domains/*": ["./domains/*"],
-      "lib": ["./lib"],
-      "lib/*": ["./lib/*"],
-      "providers": ["./providers"],
-      "providers/*": ["./providers/*"],
-      "styles/*": ["./styles/*"],
-      "variables": ["./variables"],
-      "variables/*": ["./variables/*"]
+      "*": ["./*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
