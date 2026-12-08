@@ -75,7 +75,7 @@
   - Turbopack が既定: `webpack` の設定は無いので `next build` のまま Turbopack で組む
   - `middleware` から `proxy` へ: `middleware.ts` を `proxy.ts` にし、関数名を `proxy` にした。proxy は Node.js で動く。この処理が使うのは `atob`・ヘッダー・`NextResponse.rewrite` だけで、Edge だけの API は使っていない
   - `scroll-behavior`・`next/image`・`next lint`・runtime config・AMP は使っていない
-- TypeScript 7 は `target: es5`・`moduleResolution: node`・`baseUrl` を受け付けない。`tsconfig.json` を `target: ES2017`・`moduleResolution: bundler` にし、`baseUrl` の代わりに、非相対の import が使う 6 つのフォルダ（components・domains・lib・providers・styles・variables）を `paths` に書いた。`next build` は `jsx` を `react-jsx` に書き換える（Next.js 16 の必須の値）。TypeScript 6 から既定になった `noUncheckedSideEffectImports` は、CSS の副作用の import（`ress`・`swiper/css`）を解決できないので `false` にした
+- TypeScript 7 は `target: es5`・`moduleResolution: node`・`baseUrl` を受け付けない。`tsconfig.json` を `target: ES2017`・`moduleResolution: bundler` にし、`baseUrl: "."` の代わりに、同じ規則の `paths` の `"*": ["./*"]` を書いた（最終の読みのあとの直しで、フォルダごとの列挙から変えた）。`next build` は `jsx` を `react-jsx` に書き換える（Next.js 16 の必須の値）。TypeScript 6 から既定になった `noUncheckedSideEffectImports` で解決できない副作用の import は、型の宣言を持たない `ress` だけ（`swiper/css` などは解決できる）。`ress.d.ts` で宣言し、検査は残した（最終の読みのあとの直し）
 - swiper 8 の型は `moduleResolution: bundler` では解決されないので、この段階で swiper も 14.5.0 にした。モジュールは `swiper/modules` から import する。loop の作りが変わったので adr.md の ADR-004 で埋めた
 - `tsc --noEmit`: 成功。`npm run lint`: error 24 件。`next build`: 成功（Turbopack）
 - HTTP の確認: 段階 8 との差は HTML の md5 だけ。Basic 認証（malformed の 500 も含めて）・`/guide` は基準と同じ
@@ -123,3 +123,12 @@
 - 1280・375px の算出スタイル・スクリーンショット・コンソール: 直し前の最終の確認と比べ、差は記録した瞬間による差（スライダーの位置、Wrap の左右の margin。撮り直すと基準との差が逆向きにも出た）だけ
 - HTTP（47 経路の `<head>`、Basic 認証、`/guide`）: 直し前と比べ、ビルドごとに変わる HTML の md5 だけが違う
 - `next dev`: リポジトリのファイルを写した git リポジトリで起動すると、`agentRules: false`・`experimental.agentUpgrade: false` では作業ツリーが変わらず、その設定が無いと `AGENTS.md` が作られた（ADR-006）
+
+## 最終の読みの指摘を直したあとの確認
+
+- `npm test`（Node 22 の `node --test`。依存は足していない）: `lib/util.test.ts` の 6 件が通る。`repeatForLoop` の `Math.ceil` を `Math.floor` に変えると 1 件が落ちる
+- `tsc --noEmit`: 成功（`noUncheckedSideEffectImports` は既定のまま。`paths` は `"*": ["./*"]` の 1 項目）
+- `next build`（Turbopack）: 成功。警告は直し前と同じ 5 件（ページのデータの大きさ）
+- HTTP（47 経路の `<head>`、Basic 認証、`/guide`）: 直し前と比べ、ビルドごとに変わる HTML の md5 だけが違う
+- 47 経路の SSR の styled-components のスタイル: クラス名を除き、直し前と同じ
+- 1280・375px の算出スタイル・スクリーンショット・コンソール: 直し前と比べ、差は記録した瞬間による差（Wrap の左右の margin、スライダーの位置）だけ。コンソールは同じ

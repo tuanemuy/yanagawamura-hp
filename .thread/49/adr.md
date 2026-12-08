@@ -14,6 +14,7 @@ unflexible-ui-core 0.2.1・unflexible-ui-next-page 0.1.0 は peerDependencies �
 - スタイル用の props は `$` 付き（transient props）にする。styled-components 6 は未知の props を DOM に流すため。元（styled-components 5）は `color`・`height` のような HTML 属性名の props を DOM に出していた
 - どの呼び出しも渡していない props（GridRow・Stacked の `height`・`gradient`・`imageSrcSet`、Block の `widthL` など）は移さない。どの版でも無視されていた `isSection` は呼び出し側から消す
 - `UnflexibleProvider` の設定の上書き（キーごとの浅いマージ）は元と同じ。`_app` の `stacked.gap` は Stacked が読まない値だったので消す
+- 元の MIT ライセンスの全文を `components/unflexible/LICENSE` に置く
 - 置き場所は `components/` の既存の分類（layout・container など）に混ぜず、出どころをまとめて 1 つのフォルダに置く。元の API のまま呼び出し側の import 先だけを変えるため
 
 ### Consequences
