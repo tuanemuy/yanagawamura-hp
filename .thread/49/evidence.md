@@ -53,7 +53,7 @@
 - `.babelrc`（babel-plugin-styled-components）を消し、`next.config.js` の `compiler.styledComponents` に置き換えた。styled-components 6 は型を同梱するので @types/styled-components を消した
 - `next build`: 成功
 - HTTP の確認: 段階 6 の polyfills の 404 は消えた（SWC で変換すると、HTML が参照するチャンクと出力が一致する）。47 経路とも SSR の HTML に styled-components のスタイルがある。基準との差は、段階 4〜6 の head の印と、React 19 が `<meta charSet>`・`<meta name="viewport">` を head の先頭に置く順番だけ
-- 画面（1280px・375px、47 経路）: React 19 は `<img>` の preload の `<link>` を `<body>` の先頭に出す（Pages Router では head と別に描画するため）。表示されない要素なので比較から除いた。残った差は次のとおり。Next.js 15 の内部の要素と既定の 404 ページ（ADR-005）、記録した瞬間によるもので、このリポジトリのコードが出す要素の差は無い
+- 画面（1280px・375px、47 経路）: React 19 は `<img>` の preload の `<link>` を `<body>` の先頭に出す（Pages Router では head と別に描画するため）。表示されない要素なので比較から除いた。残った差は次のとおり。Next.js 15 の内部の要素（`next-route-announcer`）と既定の 404 ページ（どちらも ADR-005）、記録した瞬間によるもので、このリポジトリのコードが出す要素の差は無い
   - `next-route-announcer` の `<p>` の位置（Next.js 15 の内部の要素）
   - `/no-such-page`: Next.js 15 の既定の 404 ページのフォントと行の高さ（文言は同じ）
   - トップのスライダーとニュースの流れる帯の位置、Wrap の左右の margin（記録した瞬間による。段階 3 でも両方向に出た）
@@ -82,7 +82,7 @@
 - SSG のデータ: 47 経路とも基準と同じ
 - 画面（1280px・375px、47 経路）: トップ以外は段階 7 と同じ差だけ。コンソールは 47 経路とも基準と同じ
 - トップのスライダー（1280・1500・1920・375px で、21 秒の自動送り、次へ 4 回・前へ 5 回）: 中央の 1 枚の左右に隣のスライドがあるか、点の数と現在の点、ヘッドラインが画面幅を隙間なく埋めているかを記録し、基準と各時点で一致した
-- トップの算出スタイルで残る差: 前後の矢印（swiper 11 で SVG になった。幅 27px→44px、端からの距離 10px→4px、記号の位置の差は 2px ほど）と、複製の数が違うことによるスライドの並びと `transform`
+- トップの算出スタイルで残る差: 前後の矢印（swiper 11 で SVG になった。幅 27px→44px、端からの距離 10px→4px、記号の位置の差は 2px ほど）（ADR-005）と、複製の数が違うことによるスライドの並びと `transform`（ADR-004）
 
 ### 10. 残りの更新と、styled-components 6 で DOM に漏れていた props
 

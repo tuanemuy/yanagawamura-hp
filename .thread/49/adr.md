@@ -75,20 +75,37 @@ swiper 8 の loop はスライドの複製を前後に足していた。swiper 9
 - 複製したスライドは DOM に残る（swiper 8 も複製を DOM に置いていた）
 - 1 件・2 件・4 件・5 件のメインビジュアルと、10 件未満のニュースは、モックが返す件数（3 件・10 件）と違うので画面では確かめていない
 
-## ADR-005: Next.js の既定の 404 ページと swiper の矢印は、新しい版の既定の見た目に従う
+## ADR-005: Next.js と swiper が出す要素は、新しい版の既定の見た目に従う
 
 ### Context
 
-AC-V はスクリーンショットと算出スタイルが変更前と同じことを求める。比べると、このリポジトリのコードが出していない要素に 2 つ差が出た。
+AC-V はスクリーンショットと算出スタイルが変更前と同じことを求める。比べると、このリポジトリのコードが出していない要素に 3 つ差が出た。
 
 - 存在しない経路で出る Next.js の既定の 404 ページ: 文言は同じで、書体と行の高さが Next.js 15 の既定に変わった。このリポジトリは `pages/404.tsx` を持たない
+- Next.js がページ遷移を読み上げるための `next-route-announcer` の `<p>`: 画面に見えない要素で、Next.js 15 で位置（`top`・`bottom`）が変わった。47 経路すべてで差が出る
 - トップのスライダーの前後の矢印: swiper 11 でフォントの記号から SVG に変わり、形と位置が 2px ほど違う。このリポジトリは矢印の見た目を指定していない
 
 ### Decision
 
-どちらも新しい版の既定の見た目に従う。変更前の見た目に合わせるには、404 ページを自前で持つか、swiper の矢印を上書きする必要があり、依存を上げる変更の範囲を超える。AC-V の期待はこの 2 つを差として認める。
+どれも新しい版の既定に従う。変更前の見た目に合わせるには、404 ページを自前で持つか、swiper の矢印を上書きする必要があり、依存を上げる変更の範囲を超える。AC-V の期待はこの 3 つを差として認める。
 
 ### Consequences
 
-- 404 ページの書体と、スライダーの矢印の形・位置が変更前と違う
+- 404 ページの書体と、スライダーの矢印の形・位置が変更前と違う。`next-route-announcer` は見えないので、見た目は変わらない
 - 変更前の見た目に戻すときは、`pages/404.tsx` か、`.swiper-button-prev`・`.swiper-button-next` のスタイルを足す
+
+## ADR-006: `next dev` に AGENTS.md と更新の指示を書かせない
+
+### Context
+
+Next.js 16 の `next dev` は、既定でリポジトリの直下に `AGENTS.md` を作り、AI エージェント向けの指示と更新の指示を書き込む（`agentRules`、`experimental.agentUpgrade`）。変更前の Next.js 12 の `next dev` は作業ツリーを変えなかった。このリポジトリは `AGENTS.md` を持たず、`.gitignore` にも無いので、`next dev` を動かすたびに未追跡のファイルが出る。
+
+### Decision
+
+`next.config.js` で `agentRules: false` と `experimental.agentUpgrade: false` にする。`next dev` は作業ツリーを変えない。
+
+### Consequences
+
+- `next dev` と `next build` は `AGENTS.md` を作らず、更新の案内も出さない
+- `next dev` と `next build` のログの Experiments の一覧に `⨯ agentUpgrade` が出る
+- エージェント向けの指示を使うときは、この 2 つを外して `AGENTS.md` をコミットする
